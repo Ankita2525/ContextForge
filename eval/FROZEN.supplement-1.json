@@ -1,0 +1,26 @@
+{
+  "captured_at": "2026-12-23T04:26:55+00:00",
+  "identity": {
+    "authority_sha256": "8576c97d361e9ca08786be0155e5259df93cab1a3e1c4a0da928546221e6e964",
+    "eligible_documents": 162,
+    "eligible_records": 1205,
+    "identity_version": 1,
+    "index_schema_version": 3,
+    "index_sha256": "5f3c4ca07944729bab4ed40c1a2359e3ab90a3084018b2e2e9683313e52dc1ec",
+    "model_key": "bge-small-en-v1.5@5c38ec7c405e+r1"
+  },
+  "index_name_at_capture": "contextforge-records-v3",
+  "original_freeze_sha256": "e024f080a723b92f46210111046e96f2e832b8643ae0290f183f43eae330706f",
+  "post_run_notice": "Captured AFTER the original held-out run (heldout-final) and after independent revalidation by Codex (docs/PHASE_02_CLOSURE.md); it did not exist when the original freeze or the held-out run were made. Adds an authority+index corpus identity; the original FROZEN.json, qrels, config and artifacts are unchanged.",
+  "supplement": 1,
+  "topology_at_capture": {
+    "active_primary_shards": 7,
+    "active_shards": 7,
+    "cluster_name": "docker-cluster",
+    "number_of_data_nodes": 1,
+    "number_of_nodes": 1,
+    "opensearch_version": "2.19.9",
+    "status": "green",
+    "unassigned_shards": 0
+  }
+}

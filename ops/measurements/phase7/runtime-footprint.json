@@ -1,0 +1,25 @@
+{
+ "captured_at": "2026-12-24T03:09:19Z",
+ "machine": "Apple M3 Pro (macOS, arm64), Python 3.11, one uvicorn worker, public profile, single-node OpenSearch",
+ "cold_start_to_readyz_200_s": 1.5,
+ "first_request_ms": {
+  "bm25": 151.2,
+  "vector_includes_model_load": 205.2
+ },
+ "api_process_rss_mb": {
+  "after_ready_before_any_query_mb": 300.7,
+  "after_60_bm25_queries_mb": 257.3,
+  "after_first_vector_query_model_loaded_mb": 257.4,
+  "after_150_hybrid_queries_mb": 206.3,
+  "after_300_hybrid_queries_mb": 204.5
+ },
+ "embedding_model_files_bytes": {
+  "model.onnx": 133093490,
+  "tokenizer.json": 711396
+ },
+ "opensearch_container_memory_single_node": {
+  "usage": "870.3MiB / 1GiB",
+  "percent": "84.99%"
+ },
+ "note": "RSS from `ps` of the API process tree; the container limit for OpenSearch in this experiment is 1 GiB. Not run under a 512 MB cap (macOS cannot cap a process)."
+}

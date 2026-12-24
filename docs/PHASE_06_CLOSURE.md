@@ -1,0 +1,27 @@
+# Phase 6 local acceptance — Codex
+
+2026-12-23 (America/Los_Angeles). **Phase 6 local gate accepted.** This closes the corrected local public-candidate isolation, measured performance and same-machine distributed experiments. It is not authorization to publish documents, expose the API, create hosting resources or claim production availability.
+
+## Independent evidence
+
+- Reviewed Claude's superseding corrections in `PHASE_06_REPORT.md`, actual profile/config/verification code, original independent regression tests and corrected measurement artifacts. The four blocking findings in `PHASE_06_REVIEW.md` are addressed: physical index and shard checks, in-snapshot guard/per-record eligibility, stronger DB lockdown and atomic copy/CLI guards, validated effective destinations and credential handling. Original 3 unit + 11 integration regressions pass without weakening their assertions. Tests include negative and positive controls.
+- Codex independently reran Ruff, formatting and strict mypy; the complete corrected unit suite passed **649**, and the entire actual PostgreSQL/OpenSearch integration suite passed **377** (194.32 s). Focused real-datastore verification across `test_phase6_review.py`, `test_public_profile.py` and `test_phase6_fix.py` passed **86/86**. The test target was explicitly checked to be the disposable `contextforge_test` database, not the dev database.
+- Additional narrow Codex hardening: a single search endpoint now verifies explicitly configured cluster identity; initial index creation must verify all configured endpoints are reachable and identify the same cluster, with no existing physical index or alias anywhere in that configured target. Previously, the single-endpoint path ignored a configured name and the absent-index shortcut could bypass identity checks. Added six independent stub-client regressions in `tests/unit/test_phase6_closure.py`; four failed on the previous code. After the fix, Ruff/format (112 files), mypy (55 source files), the entire unit suite **655/655** and the same focused real integration subset **86/86** pass. Full 377 integration results predate only this small identity/bootstrap hardening; the focused subset includes the real CLI bootstrap gate. No per-request retrieval path, data, ranking or performance protocol changed. The cross-cluster mismatch remains tested with labeled stubs, not two real independent clusters.
+- Independently reran frontend `npm run check` with Node 22: lint, typecheck, **207/207** tests and production build pass. Claude's actual-browser results (164/164 dev and 57/57 public profile) are reviewed evidence, not independently repeated browser runs.
+- Dev reconciliation independently returned 1,318 scanned, no findings. Existing frozen evaluation assets unchanged. HEAD stays 9a07cb2; no commit or push.
+
+## Measured evidence reviewed directly
+
+The following are Claude's actual corrected-code rev2 experiment artifacts, reviewed by Codex, not independently rerun experiments.
+
+- Physically separate documentation-only public candidate (1,205 records; matching frozen eligible documentation fingerprints).
+- All 13 predeclared local load targets on each topology passed. At 16 clients, hybrid goodput was 52.54 requests/s (single) and 46.92 requests/s (three-node), p95 366.04 and 427.27 ms respectively. No cluster speedup established. At c=32, rev2 shed 68.8–73.1% as HTTP 429 across the modes/topologies; do not use the older refusal range for rev2. No 5xx or timeout in that overload measurement; latency statistics describe successful requests only.
+- Two corrected primary-node loss trials: 5,039/5,039 + 4,958/4,958 successful requests, 9,997 combined, green again about 10.6/11.0 s after restart in the respective trials. Authority failure trial: 831/831 outage requests returned 503 with zero successes during outage, out of 2,673 requests in the entire run. Restore reproduced 1,205 documents and frozen identity.
+- Public-docs held-out nDCG@10 (BM25 0.7324, vector 0.7359, hybrid 0.7692); 96/96 ranking comparisons matched the earlier public-cluster evaluation. Paired intervals include zero, so no superiority claim. This corpus differs from the full dev corpus; preserve and identify both.
+- The runtime topology is three containers on one machine, one API process and one PostgreSQL authority; these short trials cannot establish an HA SLA, independent hardware resilience, arbitrary scale or performance on a free cloud provider. The structural guard is drift/error defense, not security against a malicious database superuser or host compromise; snapshot and candidate-bound limitations stand.
+
+## Decision and next gate
+
+Accept Phase 6 for a local baseline checkpoint and Phase 7 preparation. Keep the real dev/sandbox and public candidate strictly isolated. No general deployment approval: a rights/notice and exact artifact review, managed-service TLS/permissions/quotas/availability checks, and actual external link verification remain necessary. See `PHASE_07_PROMPT.md`: build and test a genuinely interactive snapshot-search candidate with authentic permitted documentation, and separately evaluate a zero-cost live verified backend. A fixed snapshot is real search but not live source synchronization. Neither is publicly reachable yet.
+
+The owner may explicitly authorize one local Phase 6 commit, with prior candidate-path/secret/artifact hygiene. No external publication, push, cloud creation or payment is authorized by this closure.

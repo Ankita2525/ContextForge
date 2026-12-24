@@ -1,0 +1,74 @@
+{
+  "arm": "RAW ENGINE bm25 multi_match, no verification, no API",
+  "label": "cluster",
+  "levels": {
+    "c1": {
+      "achieved_concurrency_mean": 1.0,
+      "client_latency_failed": {
+        "n": 0
+      },
+      "client_latency_success": {
+        "max_ms": 56.38,
+        "mean_ms": 4.35,
+        "n": 2264,
+        "p50_ms": 3.57,
+        "p95_ms": 8.4,
+        "p99_ms": 14.4
+      },
+      "completed_requests": 2264,
+      "failures": 0,
+      "goodput_rps": 226.36,
+      "offered_requests": 2264,
+      "requested_concurrency": 1,
+      "server_took_success": {
+        "max_ms": 52.0,
+        "mean_ms": 2.11,
+        "n": 2264,
+        "p50_ms": 2.0,
+        "p95_ms": 5.0,
+        "p99_ms": 9.0
+      },
+      "status_breakdown": {
+        "200": 2264
+      },
+      "success_rate": 1.0,
+      "successes": 2264,
+      "throughput_rps": 226.36,
+      "wall_s": 10.002
+    },
+    "c8": {
+      "achieved_concurrency_mean": 8.0,
+      "client_latency_failed": {
+        "n": 0
+      },
+      "client_latency_success": {
+        "max_ms": 23.92,
+        "mean_ms": 3.99,
+        "n": 19906,
+        "p50_ms": 3.69,
+        "p95_ms": 6.31,
+        "p99_ms": 9.26
+      },
+      "completed_requests": 19906,
+      "failures": 0,
+      "goodput_rps": 1990.1,
+      "offered_requests": 19906,
+      "requested_concurrency": 8,
+      "server_took_success": {
+        "max_ms": 19.0,
+        "mean_ms": 1.08,
+        "n": 19906,
+        "p50_ms": 1.0,
+        "p95_ms": 2.0,
+        "p99_ms": 4.0
+      },
+      "status_breakdown": {
+        "200": 19906
+      },
+      "success_rate": 1.0,
+      "successes": 19906,
+      "throughput_rps": 1990.1,
+      "wall_s": 10.003
+    }
+  }
+}

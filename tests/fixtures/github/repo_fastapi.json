@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "full_name": "fastapi/fastapi",
+  "private": false,
+  "has_issues": true,
+  "license": {
+    "key": "mit",
+    "spdx_id": "MIT",
+    "name": "MIT License"
+  }
+}

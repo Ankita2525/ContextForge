@@ -1,0 +1,126 @@
+{
+  "assumptions": [
+    "authority and engine on loopback, same host",
+    "no result cache",
+    "one fresh PostgreSQL connection per verification",
+    "in-process (no HTTP/TLS), single node, security disabled"
+  ],
+  "authorization_check": {
+    "oracle": "independent of the production policy (derived from the generated ACL pattern)",
+    "results_checked": 3600,
+    "violations_observed": 0
+  },
+  "captured_at": "2026-12-23T06:13:37+00:00",
+  "concurrent_hybrid_8_clients": {
+    "errors": [],
+    "max_ms": 167.52,
+    "mean_ms": 125.91,
+    "n": 240,
+    "p50_ms": 126.14,
+    "p95_ms": 147.59,
+    "throughput_rps": 62.8,
+    "wall_s": 3.82
+  },
+  "hardware": {
+    "cpu": "Apple M3 Pro",
+    "cpus": 12,
+    "memory_bytes": 19327352832,
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.11.15"
+  },
+  "model": "bge-small-en-v1.5@5c38ec7c405e+r1",
+  "scope": "dedicated *_test database + disposable cf-test-* index; SYNTHETIC documents; REAL model",
+  "sequential": {
+    "bm25": {
+      "candidate_collection_only": {
+        "max_ms": 36.51,
+        "mean_ms": 21.62,
+        "n": 120,
+        "p50_ms": 20.93,
+        "p95_ms": 25.18
+      },
+      "mean_results_per_request": 10.0,
+      "mean_suppressed_per_request": 0.0,
+      "verification_step": {
+        "max_ms": 43.65,
+        "mean_ms": 18.57,
+        "n": 120,
+        "p50_ms": 17.95,
+        "p95_ms": 21.15
+      },
+      "verified_path_total": {
+        "max_ms": 78.61,
+        "mean_ms": 51.06,
+        "n": 120,
+        "p50_ms": 50.03,
+        "p95_ms": 58.06
+      }
+    },
+    "hybrid": {
+      "candidate_collection_only": {
+        "max_ms": 54.06,
+        "mean_ms": 39.71,
+        "n": 120,
+        "p50_ms": 38.0,
+        "p95_ms": 48.63
+      },
+      "mean_results_per_request": 10.0,
+      "mean_suppressed_per_request": 0.0,
+      "verification_step": {
+        "max_ms": 23.63,
+        "mean_ms": 16.67,
+        "n": 120,
+        "p50_ms": 16.53,
+        "p95_ms": 18.22
+      },
+      "verified_path_total": {
+        "max_ms": 85.72,
+        "mean_ms": 64.95,
+        "n": 120,
+        "p50_ms": 64.0,
+        "p95_ms": 69.38
+      }
+    },
+    "vector": {
+      "candidate_collection_only": {
+        "max_ms": 25.63,
+        "mean_ms": 19.2,
+        "n": 120,
+        "p50_ms": 18.89,
+        "p95_ms": 21.36
+      },
+      "mean_results_per_request": 10.0,
+      "mean_suppressed_per_request": 0.0,
+      "verification_step": {
+        "max_ms": 18.7,
+        "mean_ms": 14.96,
+        "n": 120,
+        "p50_ms": 14.75,
+        "p95_ms": 16.04
+      },
+      "verified_path_total": {
+        "max_ms": 51.97,
+        "mean_ms": 43.24,
+        "n": 120,
+        "p50_ms": 42.73,
+        "p95_ms": 46.5
+      }
+    }
+  },
+  "topology": {
+    "number_of_nodes": 1,
+    "opensearch_version": "2.19.9",
+    "refresh_interval": "1s",
+    "replicas": 0,
+    "shards": 1
+  },
+  "workload": {
+    "candidate_depth": 100,
+    "documents": 600,
+    "initial_projection_s": 16.0,
+    "page": "limit 10, unit=document",
+    "principals": 3,
+    "queries": 8,
+    "requests_per_mode": 120
+  }
+}

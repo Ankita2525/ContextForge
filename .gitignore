@@ -1,0 +1,54 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.py[cod]
+.coverage
+htmlcov/
+node_modules/
+.next/
+dist/
+build/
+.DS_Store
+data/local/
+artifacts/local/
+
+# Local Claude review transcripts (may include machine-specific paths)
+docs/ARCHITECTURE_REVIEW.md
+docs/ARCHITECTURE_REVIEW_FULL.md
+.hypothesis/
+
+# Phase 2: model weights, downloaded corpora and judging pools are local-only and never committed.
+# (Everything lives under data/local/, ignored above; these catch a misplaced copy elsewhere.)
+*.onnx
+*.safetensors
+*.gguf
+*.pt
+*.pth
+data/
+
+# Phase 4: demo bearer tokens must never be committed
+*.token
+.tokens/
+
+# Phase 5: web UI build output and local state
+web/node_modules/
+web/.next/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
+web/coverage/
+
+# Phase 6 experiment credentials/env (generated, local only)
+ops/profiles/phase6/.env.exp
+ops/profiles/phase6/public.*.env
+!ops/profiles/phase6/public.*.env.example
+
+# Phase 7: generated showcase data (contains documentation excerpts) and build output.
+# Rebuilt by scripts/phase7_bundle.py; published only after owner approval.
+web/showcase/dist/
+web/showcase/public/data/
+web/tsconfig.tsbuildinfo

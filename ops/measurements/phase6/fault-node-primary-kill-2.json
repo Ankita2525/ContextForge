@@ -1,0 +1,281 @@
+{
+  "analysis": {
+    "cluster_manager_changes": [
+      "cfx-os1",
+      "cfx-os3"
+    ],
+    "error_window_s": 0.0,
+    "failed_latency_ms": {
+      "n": 0
+    },
+    "failure_classes": {},
+    "failures": 0,
+    "failures_before_stop": 0,
+    "first_error_s": null,
+    "green_after_restart_s": 11.54,
+    "health_not_green_s": 1.0,
+    "health_transitions": [
+      {
+        "active_shards": 3,
+        "cluster_manager": "cfx-os3",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os3",
+        "started_copies": 3,
+        "status": "green",
+        "t": 0.09,
+        "unassigned": 0
+      },
+      {
+        "active_shards": 3,
+        "cluster_manager": "cfx-os1",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os3",
+        "started_copies": 3,
+        "status": "green",
+        "t": 25.54,
+        "unassigned": 0
+      },
+      {
+        "active_shards": 2,
+        "cluster_manager": "cfx-os1",
+        "initializing": 0,
+        "nodes": 2,
+        "primary_node": "cfx-os1",
+        "started_copies": 2,
+        "status": "yellow",
+        "t": 26.07,
+        "unassigned": 1
+      },
+      {
+        "active_shards": 2,
+        "cluster_manager": "cfx-os1",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os1",
+        "started_copies": 2,
+        "status": "yellow",
+        "t": 75.61,
+        "unassigned": 1
+      },
+      {
+        "active_shards": 2,
+        "cluster_manager": "cfx-os1",
+        "initializing": 1,
+        "nodes": 3,
+        "primary_node": "cfx-os1",
+        "started_copies": 2,
+        "status": "yellow",
+        "t": 76.18,
+        "unassigned": 0
+      },
+      {
+        "active_shards": 3,
+        "cluster_manager": "cfx-os1",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os1",
+        "started_copies": 3,
+        "status": "green",
+        "t": 77.31,
+        "unassigned": 0
+      }
+    ],
+    "last_error_s": null,
+    "latency_success_ms_by_phase": {
+      "after_restart": {
+        "max_ms": 615.64,
+        "mean_ms": 175.02,
+        "n": 2051,
+        "p50_ms": 171.0,
+        "p95_ms": 235.12,
+        "p99_ms": 288.63
+      },
+      "before_stop": {
+        "max_ms": 269.52,
+        "mean_ms": 156.84,
+        "n": 1279,
+        "p50_ms": 156.96,
+        "p95_ms": 196.32,
+        "p99_ms": 214.63
+      },
+      "during_outage": {
+        "max_ms": 373.49,
+        "mean_ms": 162.39,
+        "n": 1990,
+        "p50_ms": 159.91,
+        "p95_ms": 208.69,
+        "p99_ms": 257.85
+      }
+    },
+    "longest_success_gap_s": 0.35,
+    "max_unassigned_observed": 1,
+    "min_nodes_observed": 2,
+    "no_response_from_cluster_rows": 0,
+    "node_rejoin_s": 9.84,
+    "primary_node_after_stop": "cfx-os1",
+    "primary_node_before": "cfx-os3",
+    "requests": 5331,
+    "successes": 5331
+  },
+  "api_request_log": {
+    "GET /healthz 200": {
+      "max_ms": 2.4,
+      "mean_ms": 2.4,
+      "n": 1,
+      "p50_ms": 2.4,
+      "p95_ms": 2.4,
+      "p99_ms": 2.4,
+      "p99_note": "fewer than 100 samples: p99 is not a stable estimate"
+    },
+    "GET /readyz 200": {
+      "max_ms": 576.7,
+      "mean_ms": 576.7,
+      "n": 1,
+      "p50_ms": 576.7,
+      "p95_ms": 576.7,
+      "p99_ms": 576.7,
+      "p99_note": "fewer than 100 samples: p99 is not a stable estimate"
+    },
+    "GET /v1/public/search 200": {
+      "max_ms": 613.1,
+      "mean_ms": 156.15,
+      "n": 5555,
+      "p50_ms": 156.4,
+      "p95_ms": 211.9,
+      "p99_ms": 256.95
+    }
+  },
+  "captured_at": "2026-12-23T23:10:15+00:00",
+  "correctness_pre_vs_post": {
+    "bm25": {
+      "identical_ordered_lists": 24,
+      "identical_result_sets": 24,
+      "queries": 24
+    },
+    "hybrid": {
+      "identical_ordered_lists": 24,
+      "identical_result_sets": 24,
+      "queries": 24
+    },
+    "vector": {
+      "identical_ordered_lists": 24,
+      "identical_result_sets": 24,
+      "queries": 24
+    }
+  },
+  "definitions": "Phase 6 fault-injection experiment against the REAL 3-node OpenSearch cluster (profile cfx6).\n\nAn actual `docker stop` (graceful, SIGTERM) or `docker kill` (abrupt, SIGKILL) of ONE designated experiment node while a bounded closed-loop workload runs\nagainst the verified public API; the node is then started again. Everything is timestamped on the\nclient's monotonic clock, relative to the workload start (t=0):\n\n  scenario node:  stop the node that holds the PRIMARY copy of the index (or any named node)\n  scenario pg:    stop the experiment PostgreSQL (the authority) for a few seconds: expected fail-closed\n\nTiming definitions (written into the artifact):\n  first_error_s / last_error_s  first / last client-observed failed request after the stop was issued\n  error_window_s                last_error - first_error (0 if no request failed)\n  longest_success_gap_s         longest interval with no successful response (availability gap)\n  health_not_green_s            first time cluster health != green after the stop was issued\n  node_rejoin_s                 from `docker start` returning until number_of_nodes == 3\n  green_after_restart_s         from `docker start` returning until health is green again\nOnly the container names in scripts/exp.sh's allowlist can be stopped (it refuses all others).\n",
+  "events_s": {
+    "start_issued": 65.49,
+    "start_returned": 65.77,
+    "stop_issued": 25.07,
+    "stop_returned": 25.49
+  },
+  "interruption": "docker kill (SIGKILL, abrupt)",
+  "label": "node-primary-kill-2",
+  "post_topology": {
+    "health": {
+      "active_primary_shards": 1,
+      "active_shards": 3,
+      "active_shards_percent_as_number": 100.0,
+      "cluster_name": "cfx-cluster",
+      "delayed_unassigned_shards": 0,
+      "discovered_cluster_manager": true,
+      "discovered_master": true,
+      "initializing_shards": 0,
+      "number_of_data_nodes": 3,
+      "number_of_in_flight_fetch": 0,
+      "number_of_nodes": 3,
+      "number_of_pending_tasks": 0,
+      "relocating_shards": 0,
+      "status": "green",
+      "task_max_waiting_in_queue_millis": 0,
+      "timed_out": false,
+      "unassigned_shards": 0
+    },
+    "shards": [
+      {
+        "node": "cfx-os1",
+        "prirep": "p",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os3",
+        "prirep": "r",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os2",
+        "prirep": "r",
+        "state": "STARTED"
+      }
+    ]
+  },
+  "pre_topology": {
+    "health": {
+      "active_primary_shards": 1,
+      "active_shards": 3,
+      "active_shards_percent_as_number": 100.0,
+      "cluster_name": "cfx-cluster",
+      "delayed_unassigned_shards": 0,
+      "discovered_cluster_manager": true,
+      "discovered_master": true,
+      "initializing_shards": 0,
+      "number_of_data_nodes": 3,
+      "number_of_in_flight_fetch": 0,
+      "number_of_nodes": 3,
+      "number_of_pending_tasks": 0,
+      "relocating_shards": 0,
+      "status": "green",
+      "task_max_waiting_in_queue_millis": 0,
+      "timed_out": false,
+      "unassigned_shards": 0
+    },
+    "nodes": [
+      {
+        "master": "-",
+        "name": "cfx-os1",
+        "node.role": "dimr"
+      },
+      {
+        "master": "*",
+        "name": "cfx-os3",
+        "node.role": "dimr"
+      },
+      {
+        "master": "-",
+        "name": "cfx-os2",
+        "node.role": "dimr"
+      }
+    ],
+    "shards": [
+      {
+        "node": "cfx-os1",
+        "prirep": "r",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os3",
+        "prirep": "p",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os2",
+        "prirep": "r",
+        "state": "STARTED"
+      }
+    ]
+  },
+  "scenario": "node",
+  "stopped_container": "cfx-os3",
+  "workload": {
+    "client_timeout_s": 20,
+    "concurrency": 8,
+    "down_s": 40,
+    "kind": "hybrid",
+    "post_s": 45,
+    "pre_s": 25,
+    "query_set_sha256": "2562b85777d59ca09aaf9190b33e2ad5f12daf4f3797056863fd0210e69b40ca"
+  }
+}

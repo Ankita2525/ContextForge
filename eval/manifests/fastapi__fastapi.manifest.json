@@ -1,0 +1,746 @@
+{
+  "chunker_version": 1,
+  "commit": "7cc661ea2f63568045e62e654fb1f5dc7beabc71",
+  "commit_time": "2026-12-22T21:11:46+00:00",
+  "corpus_fingerprint_sha256": "eec386d5af70bbe103feaa7e7fa28f970522fa8fe7511aa3eee70ecabbabc2b4",
+  "documents": [
+    {
+      "blob_sha": "82f47b24060de60cb7b6d3c5b720b6acfcaec0ab",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/additional-responses.md",
+      "path": "docs/en/docs/advanced/additional-responses.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "1a44502e8a3132dc2da93bb0e03e077ae094571d",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/additional-status-codes.md",
+      "path": "docs/en/docs/advanced/additional-status-codes.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "6f5e8190664ccda06d33c8da5ba82c3f4f148784",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/advanced-dependencies.md",
+      "path": "docs/en/docs/advanced/advanced-dependencies.md",
+      "sections": 14
+    },
+    {
+      "blob_sha": "3dfe5e25f2505382b81afc4e9b1dc5ba5fcc0765",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/advanced-python-types.md",
+      "path": "docs/en/docs/advanced/advanced-python-types.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "58364ecacfc853ad5537ba449e6004c4c4c00618",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/async-tests.md",
+      "path": "docs/en/docs/advanced/async-tests.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "289871f850329f0a5a16e73ca9c92bf0fb678800",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/behind-a-proxy.md",
+      "path": "docs/en/docs/advanced/behind-a-proxy.md",
+      "sections": 13
+    },
+    {
+      "blob_sha": "10c25ef5a6a7f1ce5c7e1bf402031601ee6ad5f9",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/custom-response.md",
+      "path": "docs/en/docs/advanced/custom-response.md",
+      "sections": 15
+    },
+    {
+      "blob_sha": "c24f55a3f2d2033bebab869b7b56a0e90f67588c",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/dataclasses.md",
+      "path": "docs/en/docs/advanced/dataclasses.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "cf20ea2feff1007f4243adb2f267ae9d3daf6c6b",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/generate-clients.md",
+      "path": "docs/en/docs/advanced/generate-clients.md",
+      "sections": 11
+    },
+    {
+      "blob_sha": "c8056ab54f6d631bc59c18445b58a9abcf97775e",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/index.md",
+      "path": "docs/en/docs/advanced/index.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "c9bae5958b995e0cb949e45007ae0b9cf229dd29",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/json-base64-bytes.md",
+      "path": "docs/en/docs/advanced/json-base64-bytes.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "e88427ae40a501e041958417171503c1e9ca4825",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/lifespan.md",
+      "path": "docs/en/docs/advanced/lifespan.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "cbdac3776a7f2ae2417a38cd8c2c59f3de3845eb",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/middleware.md",
+      "path": "docs/en/docs/advanced/middleware.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "cae38656a7ce9682a6de57c322b040378262f801",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/openapi-callbacks.md",
+      "path": "docs/en/docs/advanced/openapi-callbacks.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "b2e99139a6418e93f042103417a0ad18d8d1e89e",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/openapi-webhooks.md",
+      "path": "docs/en/docs/advanced/openapi-webhooks.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "56e635c96a40c5f40b5f0bb3c4dcff6c49ee14f1",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/opentelemetry.md",
+      "path": "docs/en/docs/advanced/opentelemetry.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "7c5bd416748db09049d6410cbdc7477cdded94c1",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/path-operation-advanced-configuration.md",
+      "path": "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "68b23681c7f3daca7b1696034267778d3faf8968",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/request-body-limits.md",
+      "path": "docs/en/docs/advanced/request-body-limits.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "ea14d95e8fa42455dcbfc65dd7b3068f603a9550",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/response-change-status-code.md",
+      "path": "docs/en/docs/advanced/response-change-status-code.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "5d34faea5baaea99c773bb34b0141d109c7cc96b",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/response-cookies.md",
+      "path": "docs/en/docs/advanced/response-cookies.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "01054e0a702cc13685d614c109b84ba630bcf3b6",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/response-directly.md",
+      "path": "docs/en/docs/advanced/response-directly.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "dbe58ef6bcf722a12ca59725a6b997c2b0eddbe7",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/response-headers.md",
+      "path": "docs/en/docs/advanced/response-headers.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "ad125e22348b55614346abd46f05dd62b37225dd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/security/http-basic-auth.md",
+      "path": "docs/en/docs/advanced/security/http-basic-auth.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "4f6959a9a4c703b1b30211c22e22604316fc80bb",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/security/index.md",
+      "path": "docs/en/docs/advanced/security/index.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "20ed95e631ed43ca6e6e2d0209273e68d8f7be20",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/security/oauth2-scopes.md",
+      "path": "docs/en/docs/advanced/security/oauth2-scopes.md",
+      "sections": 14
+    },
+    {
+      "blob_sha": "80469b8ac55f6c2d222f4ac06b6878f9d4408d81",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/settings.md",
+      "path": "docs/en/docs/advanced/settings.md",
+      "sections": 12
+    },
+    {
+      "blob_sha": "fd280d5bada9c605163ebfd6f69f680e62083ae1",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/stream-data.md",
+      "path": "docs/en/docs/advanced/stream-data.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "f8ad2aeb6274ed96b8ef346d4995550ba272b0f3",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/strict-content-type.md",
+      "path": "docs/en/docs/advanced/strict-content-type.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "93f7ff625118acc1ee192934513cf638763c4c00",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/sub-applications.md",
+      "path": "docs/en/docs/advanced/sub-applications.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "2edeb76882b7076d33f2f02a116afbd0e51382ce",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/templates.md",
+      "path": "docs/en/docs/advanced/templates.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "5972f2f6860d6a34ecae50c82af839acedc5fda6",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/testing-dependencies.md",
+      "path": "docs/en/docs/advanced/testing-dependencies.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "21114492888106871c0144f7c847d1936aa79038",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/testing-lifespan.md",
+      "path": "docs/en/docs/advanced/testing-lifespan.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "e27509dde95cd0b0c8ddd6198badacd882ac7c25",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/testing-websockets.md",
+      "path": "docs/en/docs/advanced/testing-websockets.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "045b86eff5fff27ef5c503a7e8c21cb15bafa6ba",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/using-request-directly.md",
+      "path": "docs/en/docs/advanced/using-request-directly.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "4e1ca805b13dc99ca5a03e79a52a34b89bcee2a0",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/websockets.md",
+      "path": "docs/en/docs/advanced/websockets.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "7713884d2bbf1556dc40bd8d49c4d6f5d3267718",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/advanced/wsgi.md",
+      "path": "docs/en/docs/advanced/wsgi.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "ffbc66a248045ef438d53df4e1111ef3fd62fa71",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/async.md",
+      "path": "docs/en/docs/async.md",
+      "sections": 22
+    },
+    {
+      "blob_sha": "5b37877b32963a48e1d5a24628223732450e4844",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/benchmarks.md",
+      "path": "docs/en/docs/benchmarks.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "9d44562c977f82b6fc7f6ffc0f6d26be773a8045",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/cloud.md",
+      "path": "docs/en/docs/deployment/cloud.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "fc99c2247e17694f3dea7699f19460e35db6d805",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/concepts.md",
+      "path": "docs/en/docs/deployment/concepts.md",
+      "sections": 21
+    },
+    {
+      "blob_sha": "cc4cc6b6706a6aa1aee345bcb923e6c0c326ef25",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/docker.md",
+      "path": "docs/en/docs/deployment/docker.md",
+      "sections": 29
+    },
+    {
+      "blob_sha": "d9e7694736620482da7c59bc7d7808007d8c0850",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/fastapicloud.md",
+      "path": "docs/en/docs/deployment/fastapicloud.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "8280c1173dd492a753b68c1336d6f5bcc6be268e",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/https.md",
+      "path": "docs/en/docs/deployment/https.md",
+      "sections": 14
+    },
+    {
+      "blob_sha": "973d81151f6133911c68bb88329509690487c244",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/index.md",
+      "path": "docs/en/docs/deployment/index.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "210191516cfde4367e70f2aef55c6cedf6edf25f",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/manually.md",
+      "path": "docs/en/docs/deployment/manually.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "a4d7b42ceab778570d0598d75f6e81e279a68a2c",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/server-workers.md",
+      "path": "docs/en/docs/deployment/server-workers.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "6c03fac39c1228ceb75bb116828f5cd3944dc044",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/deployment/versions.md",
+      "path": "docs/en/docs/deployment/versions.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "42894aa1ba661c52fc5b3a3e0c727a62c3dacfe6",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/environment-variables.md",
+      "path": "docs/en/docs/environment-variables.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "e7b04060e93519dcac32f7ddf93a48f0d74bc794",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/fastapi-cli.md",
+      "path": "docs/en/docs/fastapi-cli.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "69d84de47848874e8912c795ccbcc5804f20acc3",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/features.md",
+      "path": "docs/en/docs/features.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "6779548d4f43828c3c982b146bd6a291e6ec85f0",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/history-design-future.md",
+      "path": "docs/en/docs/history-design-future.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "3e0a0e83e24101066fdefeb966c797f64e504d88",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/authentication-error-status-code.md",
+      "path": "docs/en/docs/how-to/authentication-error-status-code.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "f3c82b78466877e0a7d365ea30023b9a4e26ab36",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/conditional-openapi.md",
+      "path": "docs/en/docs/how-to/conditional-openapi.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "5b96c3f1505a92b9ee89172cbaa836b1fd6f764f",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/configure-swagger-ui.md",
+      "path": "docs/en/docs/how-to/configure-swagger-ui.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "c9aeaa0783d521c1897a00db1dc081fbdf0a7609",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/custom-docs-ui-assets.md",
+      "path": "docs/en/docs/how-to/custom-docs-ui-assets.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "c12a220552f27534da2ffff9cc111c56f3852b91",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/custom-request-and-route.md",
+      "path": "docs/en/docs/how-to/custom-request-and-route.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "e9b19b684d33ed5e97a31b135bffdbd0d9041c96",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/extending-openapi.md",
+      "path": "docs/en/docs/how-to/extending-openapi.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "da6738eb9b1ffade2ebac72fbbb4a9900f1018c1",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/general.md",
+      "path": "docs/en/docs/how-to/general.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "c66378b15e9c5a19835a702d0c950d6ca58d5739",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/graphql.md",
+      "path": "docs/en/docs/how-to/graphql.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "3d3696671ccd56342b298851d2dd077e3ca10036",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/index.md",
+      "path": "docs/en/docs/how-to/index.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "7d538fee8a3e7c2ac0eaa41f5687e749605316e6",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+      "path": "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "231a7dc913c279e87a087d0d16cb4a0bef14eee4",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/separate-openapi-schemas.md",
+      "path": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "a8e183ce0fabb0dc4bc20fd746e97e57b8c19d33",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/how-to/testing-database.md",
+      "path": "docs/en/docs/how-to/testing-database.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "2cd94c07efab5e5ef7da5a76c35f23d075d7e902",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/python-types.md",
+      "path": "docs/en/docs/python-types.md",
+      "sections": 11
+    },
+    {
+      "blob_sha": "4218397b52fcdbd7ca9c280e0f808e993755d45c",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/background-tasks.md",
+      "path": "docs/en/docs/tutorial/background-tasks.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "95aa57a2cc7e055d215bc24537dceccb42d963d8",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/bigger-applications.md",
+      "path": "docs/en/docs/tutorial/bigger-applications.md",
+      "sections": 19
+    },
+    {
+      "blob_sha": "2752fca421bbcef8c0646f50ba7dc202ce19b0d7",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/body-fields.md",
+      "path": "docs/en/docs/tutorial/body-fields.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "cde6d8268993966d2a469c003fd7e177472f28b8",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/body-multiple-params.md",
+      "path": "docs/en/docs/tutorial/body-multiple-params.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "cf7fb3a8579b4ed17ce7416449905a238cfaf7cd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/body-nested-models.md",
+      "path": "docs/en/docs/tutorial/body-nested-models.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "1b4788f8d757d2377fa8dc808b643c0dfc7991bd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/body-updates.md",
+      "path": "docs/en/docs/tutorial/body-updates.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "44fc1057619d57ac51a6a586369e62e10de6f518",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/body.md",
+      "path": "docs/en/docs/tutorial/body.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "dad8addec446320778bb045c09eb2551ea24ae69",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/cookie-param-models.md",
+      "path": "docs/en/docs/tutorial/cookie-param-models.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "d43608878cd585d09015a1ec1be4304c982d8cfd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/cookie-params.md",
+      "path": "docs/en/docs/tutorial/cookie-params.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "9a2023f556d92008ec699b17ca8d316eb79f0e35",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/cors.md",
+      "path": "docs/en/docs/tutorial/cors.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "40c383e734101866f1d39d1a3450464c75403c7c",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/debugging.md",
+      "path": "docs/en/docs/tutorial/debugging.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "f1f6024481a128d1cbb3afa76ce7558ffd30e2ae",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/dependencies/classes-as-dependencies.md",
+      "path": "docs/en/docs/tutorial/dependencies/classes-as-dependencies.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "5e30fa8fbcc5f4cff764d9503d60084cfaff38cb",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+      "path": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "f801b4f5d0b77a6e0565f326b3c4cb62df113b5b",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "path": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "sections": 15
+    },
+    {
+      "blob_sha": "4e0ae7ca0f1020b977702f061ee4b7abebfa2c87",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/dependencies/global-dependencies.md",
+      "path": "docs/en/docs/tutorial/dependencies/global-dependencies.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "f3ddd8a612d3774387ae231708fddf70006814f2",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/dependencies/index.md",
+      "path": "docs/en/docs/tutorial/dependencies/index.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "c16690eeb8952eda56ea3943042378c072c8bd56",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/dependencies/sub-dependencies.md",
+      "path": "docs/en/docs/tutorial/dependencies/sub-dependencies.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "6bc47c394df7ad3c01f9f478fe6f80e28a2bdd1d",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/encoder.md",
+      "path": "docs/en/docs/tutorial/encoder.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "b403e67e5eecdf2ab1c5839d172750a9960745f4",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/extra-data-types.md",
+      "path": "docs/en/docs/tutorial/extra-data-types.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "b1340b9a264894b9552371eb3e19c0a06c9581be",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/extra-models.md",
+      "path": "docs/en/docs/tutorial/extra-models.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "5df866377e941353b576620039ab158e9168c35d",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/first-steps.md",
+      "path": "docs/en/docs/tutorial/first-steps.md",
+      "sections": 15
+    },
+    {
+      "blob_sha": "b1ad99b5de4eeca5f82e78e09c08ce4c7fd12dad",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/frontend.md",
+      "path": "docs/en/docs/tutorial/frontend.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "a8451335044018f2d6cb7ff86cd2038d00cf80bd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/handling-errors.md",
+      "path": "docs/en/docs/tutorial/handling-errors.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "e1e0e1c34e8c934f785abdb819fe80f2077007e6",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/header-param-models.md",
+      "path": "docs/en/docs/tutorial/header-param-models.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "1c1b8e9c28f31678597b9cbf6c14c69676031285",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/header-params.md",
+      "path": "docs/en/docs/tutorial/header-params.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "5fe788807c94a15919b0fd063f2c4507ab3857d2",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/index.md",
+      "path": "docs/en/docs/tutorial/index.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "751c7e325c01f38152561f725fd33da3f1989e0f",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/metadata.md",
+      "path": "docs/en/docs/tutorial/metadata.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "e4f35ab2de89865b403888472802aff5924dbeb4",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/middleware.md",
+      "path": "docs/en/docs/tutorial/middleware.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "c6f30f39e06844dbe2b438cf1c8123ee52dab04c",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/path-operation-configuration.md",
+      "path": "docs/en/docs/tutorial/path-operation-configuration.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "6001d5600c14ee86b629d7de9667c3e28b2167b0",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/path-params-numeric-validations.md",
+      "path": "docs/en/docs/tutorial/path-params-numeric-validations.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "52b800d93dee5c81f2ba42d5cc64b2285bf38b5f",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/path-params.md",
+      "path": "docs/en/docs/tutorial/path-params.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "d581ba7fd14cb4ae2b9cfb2cae4eed4de4118986",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/query-param-models.md",
+      "path": "docs/en/docs/tutorial/query-param-models.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "627b086ed23b4edd22d61ce5224453d76552c329",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/query-params-str-validations.md",
+      "path": "docs/en/docs/tutorial/query-params-str-validations.md",
+      "sections": 18
+    },
+    {
+      "blob_sha": "60279c4385ec5f1d0698f212df2d156febdd7926",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/query-params.md",
+      "path": "docs/en/docs/tutorial/query-params.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "8af2cd0999fc095d93eabe685cda657fb7d4ab2d",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/request-files.md",
+      "path": "docs/en/docs/tutorial/request-files.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "dc6d5a5cee2f539bbcfe9407510d8aaecd6ffcee",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/request-form-models.md",
+      "path": "docs/en/docs/tutorial/request-form-models.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "e4d6ab16f5bb4e146b5ee6f2a5de1a7b5b89c63c",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/request-forms-and-files.md",
+      "path": "docs/en/docs/tutorial/request-forms-and-files.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "83b3083c599fbad852db6c48272d7877d9a49ba9",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/request-forms.md",
+      "path": "docs/en/docs/tutorial/request-forms.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "788b5d8b8ad9ea5dd84345a9829403c6b7eca7df",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/response-model.md",
+      "path": "docs/en/docs/tutorial/response-model.md",
+      "sections": 17
+    },
+    {
+      "blob_sha": "7b21c2d975082160f5b0f186d8b389eeff962ebd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/response-status-code.md",
+      "path": "docs/en/docs/tutorial/response-status-code.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "675d32da98cb70787b4529e41402c5ac8bc9d78f",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/schema-extra-example.md",
+      "path": "docs/en/docs/tutorial/schema-extra-example.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "d0eeb79f44064557242a87884b789c756285f811",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/security/first-steps.md",
+      "path": "docs/en/docs/tutorial/security/first-steps.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "4f37bf8fe8879419734730b0f08eea2d51c87351",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/security/get-current-user.md",
+      "path": "docs/en/docs/tutorial/security/get-current-user.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "6f460d627fd3030c87878994fb2ad9b9fc35fa54",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/security/index.md",
+      "path": "docs/en/docs/tutorial/security/index.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "d89e08489701ce4c1013d451feb6fedacde1e7be",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/security/oauth2-jwt.md",
+      "path": "docs/en/docs/tutorial/security/oauth2-jwt.md",
+      "sections": 10
+    },
+    {
+      "blob_sha": "846361791f754c48ffd71bd2073b925a439fb8dd",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/security/simple-oauth2.md",
+      "path": "docs/en/docs/tutorial/security/simple-oauth2.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "4ddef78ed32390faa6672c5de9a7e0fccdfeab4f",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/server-sent-events.md",
+      "path": "docs/en/docs/tutorial/server-sent-events.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "4ff3f1e4839acdc9e654a77617706235cbf202a3",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/sql-databases.md",
+      "path": "docs/en/docs/tutorial/sql-databases.md",
+      "sections": 13
+    },
+    {
+      "blob_sha": "aaa49228072079038c963e5e74da6b355452b366",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/static-files.md",
+      "path": "docs/en/docs/tutorial/static-files.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "32e2a1537598fe57b0dbbda39c9706c99814d5a4",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/stream-json-lines.md",
+      "path": "docs/en/docs/tutorial/stream-json-lines.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "d71832422db077c6dd46738ffa8b83d172041e70",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/tutorial/testing.md",
+      "path": "docs/en/docs/tutorial/testing.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "827e9eb4ced6a73c82c93989225c330742680375",
+      "parent_id": "doc:fastapi/fastapi:docs/en/docs/virtual-environments.md",
+      "path": "docs/en/docs/virtual-environments.md",
+      "sections": 2
+    }
+  ],
+  "license_blob": {
+    "path": "LICENSE",
+    "sha": "3e92463e6bd522a2a21e5f0a80d8089d6c4be20d"
+  },
+  "license_evidence": "LICENSE at the pinned commit is the MIT licence (Copyright (c) 2018 Sebastian Ramirez); docs/en/docs/index.md ends with 'This project is licensed under the terms of the MIT license.'; no page in the selected paths states another licence.",
+  "manifest_version": 1,
+  "note": "paths, blob SHAs and counts only; no document text",
+  "notice_blob": null,
+  "repo": "fastapi/fastapi",
+  "repository_license_spdx": "MIT",
+  "rights_status": "licensed_reviewed",
+  "selection": {
+    "exclude_prefixes": [
+      "docs/en/docs/reference/"
+    ],
+    "include_files": [
+      "docs/en/docs/async.md",
+      "docs/en/docs/benchmarks.md",
+      "docs/en/docs/environment-variables.md",
+      "docs/en/docs/fastapi-cli.md",
+      "docs/en/docs/features.md",
+      "docs/en/docs/history-design-future.md",
+      "docs/en/docs/python-types.md",
+      "docs/en/docs/virtual-environments.md"
+    ],
+    "include_prefixes": [
+      "docs/en/docs/tutorial/",
+      "docs/en/docs/advanced/",
+      "docs/en/docs/deployment/",
+      "docs/en/docs/how-to/"
+    ],
+    "review_note": "Selected: tutorial, advanced, deployment, how-to and eight top-level guides. Skipped on purpose: release-notes (names individual contributors), fastapi-people, management, contributing, newsletter, external-links, help-fastapi, alternatives and index (third-party testimonials/quotes with names), translations, reference (mkdocstrings stubs) and every binary/image. Third-party quotations inside selected pages, if any, are not separately licensed by this review."
+  },
+  "totals": {
+    "documents": 116,
+    "dropped_empty_sections": 0,
+    "pages_section_capped": 0,
+    "pages_truncated": 0,
+    "redactions": 10,
+    "sections": 763,
+    "skipped": {}
+  }
+}

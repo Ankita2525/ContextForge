@@ -1,0 +1,30 @@
+{
+  "config": {
+    "arms": [
+      "bm25",
+      "vector",
+      "hybrid"
+    ],
+    "candidate_depth": 100,
+    "k": 10,
+    "repeats": 5,
+    "rrf_k": 60,
+    "source_type_filter": "doc_section",
+    "unit": "document",
+    "warmup_passes": 2
+  },
+  "corpus_fingerprints": {
+    "fastapi/fastapi": "eec386d5af70bbe103feaa7e7fa28f970522fa8fe7511aa3eee70ecabbabc2b4",
+    "opensearch-project/documentation-website": "adfef2ad2f303e6610706377e4e0b005b2735175503f68a8bc8ca41896727838"
+  },
+  "frozen": true,
+  "judgments": 1187,
+  "model_key": "bge-small-en-v1.5@5c38ec7c405e+r1",
+  "note": "Written once, before held-out metrics. Any change to queries, judgments, corpus or config invalidates held-out results computed against an earlier freeze.",
+  "qrels_sha256": "a17a0804f1a04a1def531cf71cdf20ef3b131e442b59417c1151c62224fedeec",
+  "queries": {
+    "dev": 34,
+    "heldout": 32
+  },
+  "queries_sha256": "742fd8e4e6295a5ef585f543fd422ddb58336277c338d9c0e8e9bba8d411cc61"
+}

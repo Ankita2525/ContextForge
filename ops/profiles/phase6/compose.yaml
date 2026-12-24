@@ -1,0 +1,109 @@
+# Phase 6 EXPERIMENT profile (project `cfx6`): documentation-only public candidate profile.
+# Everything here is disposable, loopback-only and separate from the development stack
+# (`contextforge` project, ports 15432/9200). Unique container, network, volume and port names:
+#   PostgreSQL  cfx-pg           127.0.0.1:25432  database cf_public (role cfx)
+#   single node cfx-os-single    127.0.0.1:29200  (profile `single`)
+#   cluster     cfx-os1/2/3      127.0.0.1:29201/29202/29203, cluster `cfx-cluster` (profile `cluster`)
+# SECURITY: the OpenSearch security plugin is DISABLED (no TLS/auth), acceptable only because the ports
+# are loopback-bound on a development machine. Same-machine containers are NOT independent hardware
+# or availability zones. Images are the same pinned digests as the development stack.
+# Use scripts/exp.sh (guarded) rather than invoking compose directly.
+name: cfx6
+
+x-os: &os
+  image: opensearchproject/opensearch:2.19.9@sha256:a18d1ba5245830372a50c159074e35caefbd9bf8300a3183815a5b6bae181b43
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+  mem_limit: 1g
+  security_opt: ["no-new-privileges:true"]
+  networks: [cfx-net]
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?timeout=3s' >/dev/null"]
+    interval: 5s
+    timeout: 5s
+    retries: 40
+    start_period: 20s
+
+x-os-env: &os-env
+  DISABLE_SECURITY_PLUGIN: "true"
+  DISABLE_INSTALL_DEMO_CONFIG: "true"
+  OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+  path.repo: /snapshots
+
+services:
+  cfx-pg:
+    container_name: cfx-pg
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    environment:
+      POSTGRES_USER: cfx
+      POSTGRES_DB: cf_public
+      POSTGRES_PASSWORD: ${CFX_PG_PASSWORD:?run scripts/exp.sh init}
+    ports: ["127.0.0.1:25432:5432"]
+    volumes: ["cfx-pg-data:/var/lib/postgresql/data", "cfx-backup:/backup"]
+    mem_limit: 512m
+    security_opt: ["no-new-privileges:true"]
+    networks: [cfx-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cfx -d cf_public"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  cfx-os-single:
+    <<: *os
+    container_name: cfx-os-single
+    profiles: ["single"]
+    environment:
+      <<: *os-env
+      cluster.name: cfx-single
+      node.name: cfx-os-single
+      discovery.type: single-node
+    ports: ["127.0.0.1:29200:9200"]
+    volumes: ["cfx-os-single-data:/usr/share/opensearch/data", "cfx-snap-single:/snapshots"]
+
+  cfx-os1:
+    <<: *os
+    container_name: cfx-os1
+    profiles: ["cluster"]
+    environment: &cluster-env
+      <<: *os-env
+      cluster.name: cfx-cluster
+      node.name: cfx-os1
+      discovery.seed_hosts: cfx-os1,cfx-os2,cfx-os3
+      cluster.initial_cluster_manager_nodes: cfx-os1,cfx-os2,cfx-os3
+    ports: ["127.0.0.1:29201:9200"]
+    volumes: ["cfx-os1-data:/usr/share/opensearch/data", "cfx-snap:/snapshots"]
+
+  cfx-os2:
+    <<: *os
+    container_name: cfx-os2
+    profiles: ["cluster"]
+    environment:
+      <<: *cluster-env
+      node.name: cfx-os2
+    ports: ["127.0.0.1:29202:9200"]
+    volumes: ["cfx-os2-data:/usr/share/opensearch/data", "cfx-snap:/snapshots"]
+
+  cfx-os3:
+    <<: *os
+    container_name: cfx-os3
+    profiles: ["cluster"]
+    environment:
+      <<: *cluster-env
+      node.name: cfx-os3
+    ports: ["127.0.0.1:29203:9200"]
+    volumes: ["cfx-os3-data:/usr/share/opensearch/data", "cfx-snap:/snapshots"]
+
+networks:
+  cfx-net:
+    name: cfx6-net
+
+volumes:
+  cfx-pg-data:
+  cfx-backup:
+  cfx-os-single-data:
+  cfx-snap-single:
+  cfx-os1-data:
+  cfx-os2-data:
+  cfx-os3-data:
+  cfx-snap:

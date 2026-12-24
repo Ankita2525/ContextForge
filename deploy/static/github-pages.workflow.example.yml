@@ -1,0 +1,42 @@
+# EXAMPLE ONLY. This file is deliberately NOT under .github/workflows, so it does nothing today.
+# Use it in a DEDICATED PUBLICATION REPOSITORY after the owner has approved the publication
+# packet (docs/PUBLICATION_PACKET.md). GitHub Pages on the Free plan serves public repositories only.
+#
+# Repository layout it expects:
+#   site/                  the exact contents of the approved bundle directory (copied, not rebuilt)
+#   BUNDLE.json           the approved manifest (every file with size and SHA-256)
+#   tools/verify_bundle.py  (copy of deploy/static/verify_bundle.py)
+#
+# It builds nothing: no npm install, no network fetch of code, nothing to compromise. It deploys
+# only bytes that match the approved manifest, and only when started by hand.
+name: Deploy approved snapshot site
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Pin every action to a full commit SHA that you have reviewed on the day (placeholders below).
+      - uses: actions/checkout@<PIN-FULL-COMMIT-SHA>
+      - name: Verify the site is byte-for-byte the approved bundle
+        run: python3 tools/verify_bundle.py site BUNDLE.json
+      - uses: actions/configure-pages@<PIN-FULL-COMMIT-SHA>
+      - uses: actions/upload-pages-artifact@<PIN-FULL-COMMIT-SHA>
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@<PIN-FULL-COMMIT-SHA>

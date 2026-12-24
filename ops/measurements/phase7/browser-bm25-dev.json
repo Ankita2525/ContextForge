@@ -1,0 +1,58 @@
+{
+ "answerable_queries": 31,
+ "artifact_fingerprint_sha256": "f0a207f6d27a0fb139e948d89756e6ccba88b58937e9044af00e57f970d0ed90",
+ "artifact_version": "snapshot-v1-f0a207f6d27a",
+ "engine": "browser BM25F (TypeScript), k1=1.2 b=0.75 title weight 2, fixed a priori, not tuned",
+ "judged@10_mean": 0.7839,
+ "judged_note": "judgments were pooled from the OpenSearch arms (judged@10 = 1.0 for them by construction). A new engine retrieves some unjudged documents that score as 0, so this comparison, if anything, favours the OpenSearch arm.",
+ "label": "browser-bm25-dev",
+ "mrr@10": 0.8505,
+ "ndcg@10": 0.7928,
+ "ndcg@10_by_type": {
+  "cross_source": {
+   "n": 4,
+   "ndcg@10": 0.6887
+  },
+  "error_message": {
+   "n": 4,
+   "ndcg@10": 0.9174
+  },
+  "exact_identifier": {
+   "n": 7,
+   "ndcg@10": 0.9058
+  },
+  "how_to": {
+   "n": 7,
+   "ndcg@10": 0.8003
+  },
+  "paraphrase": {
+   "n": 9,
+   "ndcg@10": 0.6901
+  }
+ },
+ "no_answer_queries": 3,
+ "queries_total": 34,
+ "recall@10": 0.8742,
+ "split": "dev",
+ "vs_recorded_opensearch_bm25_dev_final": {
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20261222
+  },
+  "browser_bm25_ndcg@10": 0.7928,
+  "browser_wins_losses_ties": [
+   12,
+   7,
+   12
+  ],
+  "ci95": [
+   -0.0389,
+   0.1287
+  ],
+  "ci_excludes_zero": false,
+  "mean_delta_browser_minus_opensearch": 0.0391,
+  "n": 31,
+  "note": "same 31 answerable dev queries; OpenSearch arm = eval/runs/dev-final bm25 (full corpus, including the few sections this artifact withholds)",
+  "opensearch_bm25_ndcg@10": 0.7537
+ }
+}

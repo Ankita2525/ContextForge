@@ -1,0 +1,118 @@
+{
+  "answerable_queries": 31,
+  "arms": {
+    "hybrid": {
+      "judged@10_mean": 1.0,
+      "mrr@10": 0.9005,
+      "ndcg@10": 0.8436,
+      "recall@10": 0.9371
+    }
+  },
+  "by_type": {
+    "hybrid": {
+      "cross_source": {
+        "mrr@10": 0.8125,
+        "n": 4,
+        "ndcg@10": 0.784,
+        "recall@10": 0.9375
+      },
+      "error_message": {
+        "mrr@10": 0.875,
+        "n": 4,
+        "ndcg@10": 0.905,
+        "recall@10": 1.0
+      },
+      "exact_identifier": {
+        "mrr@10": 1.0,
+        "n": 7,
+        "ndcg@10": 0.9809,
+        "recall@10": 1.0
+      },
+      "how_to": {
+        "mrr@10": 1.0,
+        "n": 7,
+        "ndcg@10": 0.8303,
+        "recall@10": 0.8571
+      },
+      "paraphrase": {
+        "mrr@10": 0.7963,
+        "n": 9,
+        "ndcg@10": 0.7462,
+        "recall@10": 0.9222
+      }
+    }
+  },
+  "config": {
+    "arms": [
+      "hybrid"
+    ],
+    "candidate_depth": 100,
+    "k": 10,
+    "repeats": 5,
+    "rrf_k": 30,
+    "source_type_filter": "doc_section",
+    "unit": "document",
+    "warmup_passes": 2
+  },
+  "corpus_fingerprints": {
+    "fastapi/fastapi": "eec386d5af70bbe103feaa7e7fa28f970522fa8fe7511aa3eee70ecabbabc2b4",
+    "opensearch-project/documentation-website": "adfef2ad2f303e6610706377e4e0b005b2735175503f68a8bc8ca41896727838"
+  },
+  "embedder_dim": 384,
+  "environment": {
+    "contextforge_version": "0.1.0",
+    "cpu": "Apple M3 Pro",
+    "cpu_count": 12,
+    "embedding_model": "bge-small-en-v1.5@5c38ec7c405e+r1",
+    "embedding_threads": 4,
+    "git_commit": "5b0edc09b6757119cea9ab6bd53b32c2a33befca",
+    "git_dirty": true,
+    "index": "contextforge-records-v3",
+    "index_schema_version": 3,
+    "memory_bytes": 19327352832,
+    "opensearch_nodes": 1,
+    "opensearch_version": "2.19.9",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.11.15"
+  },
+  "frozen": false,
+  "index_docs": 1306,
+  "latency": {
+    "hybrid": {
+      "arm_order": "shuffled per query (seeded)",
+      "includes_query_embedding": true,
+      "n": 170,
+      "queries": 34,
+      "repeats": 5,
+      "service_total_ms": {
+        "p50": 39.15,
+        "p95": 44.74
+      },
+      "wall_ms": {
+        "mean": 36.6,
+        "p50": 39.23,
+        "p95": 44.82
+      },
+      "warmup_passes": 3
+    }
+  },
+  "model_load_ms_cold": 247.8,
+  "no_answer_queries": 3,
+  "no_answer_top1_scores": {
+    "q062": {
+      "hybrid": 0.06066176470588235
+    },
+    "q063": {
+      "hybrid": 0.06066176470588235
+    },
+    "q064": {
+      "hybrid": 0.05789909015715467
+    }
+  },
+  "paired": {},
+  "qrels_sha256": "a17a0804f1a04a1def531cf71cdf20ef3b131e442b59417c1151c62224fedeec",
+  "queries": 34,
+  "queries_sha256": "742fd8e4e6295a5ef585f543fd422ddb58336277c338d9c0e8e9bba8d411cc61",
+  "run_id": "dev-sens-rrfk30",
+  "split": "dev"
+}

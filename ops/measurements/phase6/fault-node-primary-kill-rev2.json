@@ -1,0 +1,270 @@
+{
+  "analysis": {
+    "cluster_manager_changes": [
+      "cfx-os1",
+      "cfx-os2"
+    ],
+    "error_window_s": 0.0,
+    "failed_latency_ms": {
+      "n": 0
+    },
+    "failure_classes": {},
+    "failures": 0,
+    "failures_before_stop": 0,
+    "first_error_s": null,
+    "green_after_restart_s": 10.55,
+    "health_not_green_s": 0.97,
+    "health_transitions": [
+      {
+        "active_shards": 3,
+        "cluster_manager": "cfx-os1",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os1",
+        "started_copies": 3,
+        "status": "green",
+        "t": 0.1,
+        "unassigned": 0
+      },
+      {
+        "active_shards": 3,
+        "cluster_manager": "cfx-os2",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os1",
+        "started_copies": 3,
+        "status": "green",
+        "t": 25.48,
+        "unassigned": 0
+      },
+      {
+        "active_shards": 2,
+        "cluster_manager": "cfx-os2",
+        "initializing": 0,
+        "nodes": 2,
+        "primary_node": "cfx-os3",
+        "started_copies": 2,
+        "status": "yellow",
+        "t": 26.05,
+        "unassigned": 1
+      },
+      {
+        "active_shards": 2,
+        "cluster_manager": "cfx-os2",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os3",
+        "started_copies": 2,
+        "status": "yellow",
+        "t": 75.69,
+        "unassigned": 1
+      },
+      {
+        "active_shards": 3,
+        "cluster_manager": "cfx-os2",
+        "initializing": 0,
+        "nodes": 3,
+        "primary_node": "cfx-os3",
+        "started_copies": 3,
+        "status": "green",
+        "t": 76.27,
+        "unassigned": 0
+      }
+    ],
+    "last_error_s": null,
+    "latency_success_ms_by_phase": {
+      "after_restart": {
+        "max_ms": 1062.21,
+        "mean_ms": 187.59,
+        "n": 1913,
+        "p50_ms": 180.76,
+        "p95_ms": 253.14,
+        "p99_ms": 321.05
+      },
+      "before_stop": {
+        "max_ms": 246.25,
+        "mean_ms": 167.25,
+        "n": 1199,
+        "p50_ms": 166.67,
+        "p95_ms": 207.73,
+        "p99_ms": 225.53
+      },
+      "during_outage": {
+        "max_ms": 307.33,
+        "mean_ms": 168.63,
+        "n": 1915,
+        "p50_ms": 167.61,
+        "p95_ms": 211.93,
+        "p99_ms": 257.91
+      }
+    },
+    "longest_success_gap_s": 0.44,
+    "max_unassigned_observed": 1,
+    "min_nodes_observed": 2,
+    "no_response_from_cluster_rows": 0,
+    "node_rejoin_s": 9.97,
+    "primary_node_after_stop": "cfx-os3",
+    "primary_node_before": "cfx-os1",
+    "requests": 5039,
+    "successes": 5039
+  },
+  "api_request_log": {
+    "GET /healthz 200": {
+      "max_ms": 2.3,
+      "mean_ms": 2.3,
+      "n": 1,
+      "p50_ms": 2.3,
+      "p95_ms": 2.3,
+      "p99_ms": 2.3,
+      "p99_note": "fewer than 100 samples: p99 is not a stable estimate"
+    },
+    "GET /readyz 200": {
+      "max_ms": 451.0,
+      "mean_ms": 451.0,
+      "n": 1,
+      "p50_ms": 451.0,
+      "p95_ms": 451.0,
+      "p99_ms": 451.0,
+      "p99_note": "fewer than 100 samples: p99 is not a stable estimate"
+    },
+    "GET /v1/public/search 200": {
+      "max_ms": 1059.5,
+      "mean_ms": 166.18,
+      "n": 5263,
+      "p50_ms": 165.2,
+      "p95_ms": 224.59,
+      "p99_ms": 274.73
+    }
+  },
+  "captured_at": "2026-12-24T00:46:56+00:00",
+  "correctness_pre_vs_post": {
+    "bm25": {
+      "identical_ordered_lists": 24,
+      "identical_result_sets": 24,
+      "queries": 24
+    },
+    "hybrid": {
+      "identical_ordered_lists": 24,
+      "identical_result_sets": 24,
+      "queries": 24
+    },
+    "vector": {
+      "identical_ordered_lists": 24,
+      "identical_result_sets": 24,
+      "queries": 24
+    }
+  },
+  "definitions": "Phase 6 fault-injection experiment against the REAL 3-node OpenSearch cluster (profile cfx6).\n\nAn actual `docker stop` (graceful, SIGTERM) or `docker kill` (abrupt, SIGKILL) of ONE designated experiment node while a bounded closed-loop workload runs\nagainst the verified public API; the node is then started again. Everything is timestamped on the\nclient's monotonic clock, relative to the workload start (t=0):\n\n  scenario node:  stop the node that holds the PRIMARY copy of the index (or any named node)\n  scenario pg:    stop the experiment PostgreSQL (the authority) for a few seconds: expected fail-closed\n\nTiming definitions (written into the artifact):\n  first_error_s / last_error_s  first / last client-observed failed request after the stop was issued\n  error_window_s                last_error - first_error (0 if no request failed)\n  longest_success_gap_s         longest interval with no successful response (availability gap)\n  health_not_green_s            first time cluster health != green after the stop was issued\n  node_rejoin_s                 from `docker start` returning until number_of_nodes == 3\n  green_after_restart_s         from `docker start` returning until health is green again\nOnly the container names in scripts/exp.sh's allowlist can be stopped (it refuses all others).\n",
+  "events_s": {
+    "start_issued": 65.47,
+    "start_returned": 65.72,
+    "stop_issued": 25.08,
+    "stop_returned": 25.47
+  },
+  "interruption": "docker kill (SIGKILL, abrupt)",
+  "label": "node-primary-kill-rev2",
+  "post_topology": {
+    "health": {
+      "active_primary_shards": 1,
+      "active_shards": 3,
+      "active_shards_percent_as_number": 100.0,
+      "cluster_name": "cfx-cluster",
+      "delayed_unassigned_shards": 0,
+      "discovered_cluster_manager": true,
+      "discovered_master": true,
+      "initializing_shards": 0,
+      "number_of_data_nodes": 3,
+      "number_of_in_flight_fetch": 0,
+      "number_of_nodes": 3,
+      "number_of_pending_tasks": 0,
+      "relocating_shards": 0,
+      "status": "green",
+      "task_max_waiting_in_queue_millis": 0,
+      "timed_out": false,
+      "unassigned_shards": 0
+    },
+    "shards": [
+      {
+        "node": "cfx-os1",
+        "prirep": "r",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os3",
+        "prirep": "p",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os2",
+        "prirep": "r",
+        "state": "STARTED"
+      }
+    ]
+  },
+  "pre_topology": {
+    "health": {
+      "active_primary_shards": 1,
+      "active_shards": 3,
+      "active_shards_percent_as_number": 100.0,
+      "cluster_name": "cfx-cluster",
+      "delayed_unassigned_shards": 0,
+      "discovered_cluster_manager": true,
+      "discovered_master": true,
+      "initializing_shards": 0,
+      "number_of_data_nodes": 3,
+      "number_of_in_flight_fetch": 0,
+      "number_of_nodes": 3,
+      "number_of_pending_tasks": 0,
+      "relocating_shards": 0,
+      "status": "green",
+      "task_max_waiting_in_queue_millis": 0,
+      "timed_out": false,
+      "unassigned_shards": 0
+    },
+    "nodes": [
+      {
+        "master": "-",
+        "name": "cfx-os3",
+        "node.role": "dimr"
+      },
+      {
+        "master": "*",
+        "name": "cfx-os1",
+        "node.role": "dimr"
+      },
+      {
+        "master": "-",
+        "name": "cfx-os2",
+        "node.role": "dimr"
+      }
+    ],
+    "shards": [
+      {
+        "node": "cfx-os1",
+        "prirep": "p",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os3",
+        "prirep": "r",
+        "state": "STARTED"
+      },
+      {
+        "node": "cfx-os2",
+        "prirep": "r",
+        "state": "STARTED"
+      }
+    ]
+  },
+  "scenario": "node",
+  "stopped_container": "cfx-os1",
+  "workload": {
+    "client_timeout_s": 20,
+    "concurrency": 8,
+    "down_s": 40,
+    "kind": "hybrid",
+    "post_s": 45,
+    "pre_s": 25,
+    "query_set_sha256": "2562b85777d59ca09aaf9190b33e2ad5f12daf4f3797056863fd0210e69b40ca"
+  }
+}

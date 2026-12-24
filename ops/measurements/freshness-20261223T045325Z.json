@@ -1,0 +1,143 @@
+{
+  "burst": {
+    "backlog_timeline_s_depth": [
+      [
+        0.0,
+        94
+      ],
+      [
+        0.26,
+        85
+      ],
+      [
+        0.52,
+        76
+      ],
+      [
+        0.77,
+        67
+      ],
+      [
+        1.03,
+        57
+      ],
+      [
+        1.28,
+        48
+      ],
+      [
+        1.56,
+        42
+      ],
+      [
+        1.82,
+        36
+      ],
+      [
+        2.07,
+        28
+      ],
+      [
+        2.33,
+        19
+      ],
+      [
+        2.59,
+        10
+      ],
+      [
+        2.84,
+        1
+      ],
+      [
+        3.1,
+        0
+      ]
+    ],
+    "dead_letters": 0,
+    "drain_seconds": 3.1,
+    "enqueue_to_ack_last_hour": {
+      "p50": 0.823825,
+      "p95": 2.6719465999999996
+    },
+    "throughput_records_per_s": 32.2,
+    "workload": "100 records committed back-to-back, 1 worker"
+  },
+  "captured_at": "2026-12-23T04:51:07+00:00",
+  "crash_recovery": {
+    "dead_letters": 0,
+    "final_validation_ok": true,
+    "hash_mismatches": 0,
+    "index_docs": 175,
+    "lease_seconds": 6,
+    "pg_records": 175,
+    "queue_at_crash": {
+      "dead": 0,
+      "done": 152,
+      "leased": 3,
+      "pending": 20,
+      "superseded": 0
+    },
+    "seconds_from_crash_to_converged": 6.05,
+    "seconds_worker_ran_before_crash": 0.25,
+    "version_mismatches": 0,
+    "workload": "30 changes; worker killed (simulated) while processing the 8th"
+  },
+  "final_outbox": {
+    "dead": 0,
+    "done": 175,
+    "leased": 0,
+    "pending": 0,
+    "superseded": 0
+  },
+  "hardware": {
+    "cpu": "Apple M3 Pro",
+    "cpus": 12,
+    "memory_bytes": 19327352832,
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.11.15"
+  },
+  "model": "bge-small-en-v1.5@5c38ec7c405e+r1",
+  "scope": "dedicated *_test database + disposable cf-test-* index; SYNTHETIC documents; REAL model",
+  "steady": {
+    "commit_to_lexical": {
+      "max_s": 1.029,
+      "mean_s": 0.971,
+      "n": 40,
+      "p50_s": 0.964,
+      "p95_s": 1.012
+    },
+    "commit_to_vector": {
+      "max_s": 1.03,
+      "mean_s": 0.973,
+      "n": 37,
+      "p50_s": 0.968,
+      "p95_s": 1.015
+    },
+    "enqueue_to_ack_last_hour": {
+      "p50": 0.090993,
+      "p95": 0.28087019999999985
+    },
+    "p95_target_met": true,
+    "workload": "40 single-record changes, 1 per second, serial verification"
+  },
+  "target": {
+    "kind": "local single-node TARGET, not an SLO",
+    "p95_commit_to_searchable_s": 5.0
+  },
+  "topology": {
+    "number_of_data_nodes": 1,
+    "number_of_nodes": 1,
+    "opensearch_version": "2.19.9",
+    "refresh_interval": "1s",
+    "replicas": 0,
+    "shards": 1,
+    "status": "green"
+  },
+  "worker": {
+    "batch_size": 10,
+    "concurrency": 1,
+    "lease_seconds": 6,
+    "poll_interval_s": 0.1
+  }
+}

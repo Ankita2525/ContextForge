@@ -1,0 +1,69 @@
+[project]
+name = "contextforge"
+version = "0.1.0"
+description = "ContextForge: enterprise context and search infrastructure (Phase 1: public GitHub issues, lexical BM25)."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "UNLICENSED" }
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.4,<3",
+  "httpx>=0.27,<1",
+  "psycopg[binary]>=3.2,<4",
+  "opensearch-py>=2.6,<4",
+  "onnxruntime>=1.20,<2",
+  "tokenizers>=0.20,<1",
+  "numpy>=2,<3",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "hypothesis>=6.100,<7",
+]
+
+[project.scripts]
+contextforge = "contextforge.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contextforge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -m 'not integration'"
+markers = [
+  "integration: needs real PostgreSQL and/or OpenSearch (see README); excluded by default. Run with: pytest -m integration -o addopts=''",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/contextforge/outbox.py" = ["E501"]
+"src/contextforge/profile.py" = ["S608"]  # DDL/counts are built from module constants only  # SQL statements read better unwrapped
+"tests/**" = ["S105", "S106", "S608", "S603", "S607", "S311", "RUF001", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime", "onnxruntime.*"]
+ignore_missing_imports = true  # onnxruntime ships no type stubs

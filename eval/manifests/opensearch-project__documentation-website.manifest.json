@@ -1,0 +1,327 @@
+{
+  "chunker_version": 1,
+  "commit": "08a5949fe06f4037577e6d778b6065c8aebcf282",
+  "commit_time": "2026-12-22T14:45:04+00:00",
+  "corpus_fingerprint_sha256": "adfef2ad2f303e6610706377e4e0b005b2735175503f68a8bc8ca41896727838",
+  "documents": [
+    {
+      "blob_sha": "c5ebeda84798ee76c1ac7c17d57cff0268e12597",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/combined-fields.md",
+      "path": "_query-dsl/full-text/combined-fields.md",
+      "sections": 10
+    },
+    {
+      "blob_sha": "3a5ca724950074c5066ee5e2f6829d2f8f06fe6e",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/index.md",
+      "path": "_query-dsl/full-text/index.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "c57536c0b637b497c2a8c76d744600351c10bf5d",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/intervals.md",
+      "path": "_query-dsl/full-text/intervals.md",
+      "sections": 16
+    },
+    {
+      "blob_sha": "d42d9f860425490595a95ac12c25332f2c44602a",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/match-bool-prefix.md",
+      "path": "_query-dsl/full-text/match-bool-prefix.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "049209c2f04c68f02e7548e7582fb43b77124393",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/match-phrase-prefix.md",
+      "path": "_query-dsl/full-text/match-phrase-prefix.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "4715e5c1285496b667c8e521e83a2ec0cd424a2e",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/match-phrase.md",
+      "path": "_query-dsl/full-text/match-phrase.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "c28c11a32e225aab8791386894c4632ecb24a48a",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/match.md",
+      "path": "_query-dsl/full-text/match.md",
+      "sections": 15
+    },
+    {
+      "blob_sha": "90b429dd9e737aa5e91ee4635f5d918a6efd4397",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/multi-match.md",
+      "path": "_query-dsl/full-text/multi-match.md",
+      "sections": 27
+    },
+    {
+      "blob_sha": "a72253c938da32dd3f52060eb2269aed27e18d1c",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/query-string.md",
+      "path": "_query-dsl/full-text/query-string.md",
+      "sections": 31
+    },
+    {
+      "blob_sha": "8f941bc25f47928155e3738a2d3050b2d80a3d7a",
+      "parent_id": "doc:opensearch-project/documentation-website:_query-dsl/full-text/simple-query-string.md",
+      "path": "_query-dsl/full-text/simple-query-string.md",
+      "sections": 15
+    },
+    {
+      "blob_sha": "14e1ce9c7687f45fd008ff649712cda62944e190",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/aggregations.md",
+      "path": "_vector-search/ai-search/hybrid-search/aggregations.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "ce592fb1f73f50ef7537622282602ae2ba1a28e3",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/collapse.md",
+      "path": "_vector-search/ai-search/hybrid-search/collapse.md",
+      "sections": 18
+    },
+    {
+      "blob_sha": "9dea65be49c743f0f3e29cc524cd52fa2595adee",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/explain.md",
+      "path": "_vector-search/ai-search/hybrid-search/explain.md",
+      "sections": 10
+    },
+    {
+      "blob_sha": "dbbfc17827ef96ccafcf9f04c93923cdaff9339d",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/fusion-mode.md",
+      "path": "_vector-search/ai-search/hybrid-search/fusion-mode.md",
+      "sections": 21
+    },
+    {
+      "blob_sha": "1f33fbd449274faabc3c02df83d122d0e1d323a5",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/index.md",
+      "path": "_vector-search/ai-search/hybrid-search/index.md",
+      "sections": 13
+    },
+    {
+      "blob_sha": "b5fa0c8929924ae7d027f55df2ee330a51646737",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/inner-hits.md",
+      "path": "_vector-search/ai-search/hybrid-search/inner-hits.md",
+      "sections": 14
+    },
+    {
+      "blob_sha": "9a261489924059f298ff13f08a917e61cc2badae",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/pagination.md",
+      "path": "_vector-search/ai-search/hybrid-search/pagination.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "227fccb98974de7d012ac1ff6a634dfb98b8e7cf",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/post-filtering.md",
+      "path": "_vector-search/ai-search/hybrid-search/post-filtering.md",
+      "sections": 9
+    },
+    {
+      "blob_sha": "37edc99f311e2f1bc926b88685f408066245dcac",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/pre-filtering.md",
+      "path": "_vector-search/ai-search/hybrid-search/pre-filtering.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "59bf3ae2d8081891da9023ae449e5934824c8f92",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/rrf.md",
+      "path": "_vector-search/ai-search/hybrid-search/rrf.md",
+      "sections": 19
+    },
+    {
+      "blob_sha": "2e0a1edf990ecbdae79cf54bd51a08737f7e868e",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/search-after.md",
+      "path": "_vector-search/ai-search/hybrid-search/search-after.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "20fa78356903fd27d145a9feb98946c8bf5cae77",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/ai-search/hybrid-search/sorting.md",
+      "path": "_vector-search/ai-search/hybrid-search/sorting.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "d5dfda37a55189e5a649a651429ebf574ca7e205",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/creating-vector-index.md",
+      "path": "_vector-search/creating-vector-index.md",
+      "sections": 5
+    },
+    {
+      "blob_sha": "55cb94d57bf20c1dccf8ca51c9973c16ffdc3155",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/filter-search-knn/efficient-knn-filtering.md",
+      "path": "_vector-search/filter-search-knn/efficient-knn-filtering.md",
+      "sections": 17
+    },
+    {
+      "blob_sha": "240f8bdf970acc37066ea1036cf13fbc11e2cf27",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/filter-search-knn/filtering-in-sparse-search.md",
+      "path": "_vector-search/filter-search-knn/filtering-in-sparse-search.md",
+      "sections": 12
+    },
+    {
+      "blob_sha": "7cd2df597b84641d4a597d9906736a53caf75e25",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/filter-search-knn/index.md",
+      "path": "_vector-search/filter-search-knn/index.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "a0834604ad38d7abceb4e61e368926e329751eb1",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/filter-search-knn/post-filtering.md",
+      "path": "_vector-search/filter-search-knn/post-filtering.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "78894aa1dac871ee47b61982425aca17386c48e2",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/filter-search-knn/scoring-script-filter.md",
+      "path": "_vector-search/filter-search-knn/scoring-script-filter.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "95d2346d35d698f7112de9693689a87085ca7c76",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/getting-started/auto-generated-embeddings.md",
+      "path": "_vector-search/getting-started/auto-generated-embeddings.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "b308afe19c01f548704c4244b2b5c4fb5f9ba8f9",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/getting-started/concepts.md",
+      "path": "_vector-search/getting-started/concepts.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "19f8361b2c1ca5f317b3f3c43b45706f3e447598",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/getting-started/index.md",
+      "path": "_vector-search/getting-started/index.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "c29e449f3408b73b8ae4bfaf16e4fbac73bc9032",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/getting-started/vector-search-basics.md",
+      "path": "_vector-search/getting-started/vector-search-basics.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "3f00c4f7a5ba7447211ba2d4ad691aeff080779a",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/getting-started/vector-search-options.md",
+      "path": "_vector-search/getting-started/vector-search-options.md",
+      "sections": 2
+    },
+    {
+      "blob_sha": "a11ed35d254711d0bfbe03a4ad5d2f78ac046043",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/index.md",
+      "path": "_vector-search/index.md",
+      "sections": 21
+    },
+    {
+      "blob_sha": "4b0a55018e081ba5d3709de9226d5d016dc6379d",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/performance-tuning-indexing.md",
+      "path": "_vector-search/performance-tuning-indexing.md",
+      "sections": 6
+    },
+    {
+      "blob_sha": "1c00fd400d40891459082dd2819c361351b11c8e",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/performance-tuning-search.md",
+      "path": "_vector-search/performance-tuning-search.md",
+      "sections": 8
+    },
+    {
+      "blob_sha": "8a821500b017b6922d7c53a749eea0c9ca11ed7b",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/searching-data.md",
+      "path": "_vector-search/searching-data.md",
+      "sections": 3
+    },
+    {
+      "blob_sha": "8f66d42944398c48e9329e1d83087feab5e7d9d7",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/settings.md",
+      "path": "_vector-search/settings.md",
+      "sections": 14
+    },
+    {
+      "blob_sha": "cc85a0c8bb9719ec905f55d3c460aa0b17cc36cd",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/specialized-operations/index.md",
+      "path": "_vector-search/specialized-operations/index.md",
+      "sections": 1
+    },
+    {
+      "blob_sha": "1be15dee44cb02f7d976ff0c94eea2a0677e7449",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/specialized-operations/nested-search-knn.md",
+      "path": "_vector-search/specialized-operations/nested-search-knn.md",
+      "sections": 15
+    },
+    {
+      "blob_sha": "a236b165794424b62d96788e41430cc58dce43cd",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/specialized-operations/radial-search-knn.md",
+      "path": "_vector-search/specialized-operations/radial-search-knn.md",
+      "sections": 10
+    },
+    {
+      "blob_sha": "026c96810ac9440542e82aa2c8252470967e86b1",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/specialized-operations/vector-search-mmr.md",
+      "path": "_vector-search/specialized-operations/vector-search-mmr.md",
+      "sections": 10
+    },
+    {
+      "blob_sha": "9c0372b94a2a47b7f2f9638da4893749638b2ca7",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/vector-search-techniques/approximate-knn.md",
+      "path": "_vector-search/vector-search-techniques/approximate-knn.md",
+      "sections": 10
+    },
+    {
+      "blob_sha": "cd66836a1a47addeb5823912b02e07e808c1e553",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/vector-search-techniques/index.md",
+      "path": "_vector-search/vector-search-techniques/index.md",
+      "sections": 4
+    },
+    {
+      "blob_sha": "871fc3d2d3ca1c770ff4c16332819964f88da81a",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/vector-search-techniques/knn-score-script.md",
+      "path": "_vector-search/vector-search-techniques/knn-score-script.md",
+      "sections": 7
+    },
+    {
+      "blob_sha": "01c8a1adfd5c9b627f0b2b17c31ded41ace5d739",
+      "parent_id": "doc:opensearch-project/documentation-website:_vector-search/vector-search-techniques/painless-functions.md",
+      "path": "_vector-search/vector-search-techniques/painless-functions.md",
+      "sections": 5
+    }
+  ],
+  "license_blob": {
+    "path": "LICENSE",
+    "sha": "67db8588217f266eb561f75fae738656325deac9"
+  },
+  "license_evidence": "LICENSE at the pinned commit is the Apache License 2.0; README.md states 'This project is licensed under the Apache 2.0 License' and 'Copyright OpenSearch contributors'; NOTICE reads 'Copyright OpenSearch contributors.'; no page in the selected paths states another licence.",
+  "manifest_version": 1,
+  "note": "paths, blob SHAs and counts only; no document text",
+  "notice_blob": {
+    "path": "NOTICE",
+    "sha": "86cd7e62dab06cea29210d9ec074bcd95866060c"
+  },
+  "repo": "opensearch-project/documentation-website",
+  "repository_license_spdx": "Apache-2.0",
+  "rights_status": "licensed_reviewed",
+  "selection": {
+    "exclude_prefixes": [],
+    "include_files": [
+      "_vector-search/index.md",
+      "_vector-search/creating-vector-index.md",
+      "_vector-search/searching-data.md",
+      "_vector-search/settings.md",
+      "_vector-search/performance-tuning-search.md",
+      "_vector-search/performance-tuning-indexing.md"
+    ],
+    "include_prefixes": [
+      "_query-dsl/full-text/",
+      "_vector-search/getting-started/",
+      "_vector-search/vector-search-techniques/",
+      "_vector-search/filter-search-knn/",
+      "_vector-search/ai-search/hybrid-search/",
+      "_vector-search/specialized-operations/"
+    ],
+    "review_note": "Selected: a vector-search and full-text-query subset (getting started, techniques, filtering, hybrid search, specialised operations, index/search/performance pages and the full-text query pages). Jekyll front matter, Liquid tags and kramdown attributes are removed from the text. The rest of the repository (and any file outside the selected paths) is not read."
+  },
+  "totals": {
+    "documents": 46,
+    "dropped_empty_sections": 1,
+    "pages_section_capped": 0,
+    "pages_truncated": 0,
+    "redactions": 0,
+    "sections": 442,
+    "skipped": {}
+  }
+}

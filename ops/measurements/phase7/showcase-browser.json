@@ -1,0 +1,121 @@
+{
+ "captured_at": "2026-12-24T04:56:35.114Z",
+ "browser": "Chrome 159.0.8154.113 (headless, channel chrome)",
+ "machine": "Apple M3 Pro, 12 CPUs, 18 GB RAM, darwin 27.0.0",
+ "server": "plain static file server (gzip for text types), sub-path /contextforge-demo/, same machine (loopback, no network latency)",
+ "artifact": {
+  "version": "snapshot-v1-f0a207f6d27a",
+  "fingerprint_sha256": "f0a207f6d27a0fb139e948d89756e6ccba88b58937e9044af00e57f970d0ed90",
+  "sections": 1198,
+  "documents": 160,
+  "terms": 4893,
+  "postings": 66302
+ },
+ "first_visit_wire": {
+  "requests": 12,
+  "total_bytes_incl_headers": 604514,
+  "files": [
+   {
+    "file": "docs.5ad7f9d1a6.json",
+    "wire_body_bytes": 328734,
+    "wire_total_bytes": 329021
+   },
+   {
+    "file": "index.a9b18ac978.json",
+    "wire_body_bytes": 174169,
+    "wire_total_bytes": 174456
+   },
+   {
+    "file": "index-SF4II4z4.js",
+    "wire_body_bytes": 84026,
+    "wire_total_bytes": 84312
+   },
+   {
+    "file": "index-B5XGFUkr.css",
+    "wire_body_bytes": 5412,
+    "wire_total_bytes": 5691
+   },
+   {
+    "file": "NOTICES.b2104b117f.txt",
+    "wire_body_bytes": 4978,
+    "wire_total_bytes": 5259
+   },
+   {
+    "file": "evidence.0db99700ca.json",
+    "wire_body_bytes": 1433,
+    "wire_total_bytes": 1720
+   },
+   {
+    "file": "manifest.json",
+    "wire_body_bytes": 1164,
+    "wire_total_bytes": 1424
+   },
+   {
+    "file": "",
+    "wire_body_bytes": 629,
+    "wire_total_bytes": 882
+   },
+   {
+    "file": "theme-init.js",
+    "wire_body_bytes": 256,
+    "wire_total_bytes": 515
+   },
+   {
+    "file": "icon.svg",
+    "wire_body_bytes": 232,
+    "wire_total_bytes": 474
+   },
+   {
+    "file": "icon.svg",
+    "wire_body_bytes": 232,
+    "wire_total_bytes": 474
+   },
+   {
+    "file": "worker-7MotnDwB.js",
+    "wire_body_bytes": 0,
+    "wire_total_bytes": 286
+   }
+  ]
+ },
+ "uncompressed_bytes": {
+  "data": {
+   "docs.5ad7f9d1a6.json": 1467184,
+   "index.a9b18ac978.json": 603428,
+   "evidence.0db99700ca.json": 3254,
+   "NOTICES.b2104b117f.txt": 14626
+  },
+  "app": {
+   "index-B5XGFUkr.css": 22002,
+   "index-SF4II4z4.js": 272184,
+   "worker-7MotnDwB.js": 15160
+  }
+ },
+ "load_ms": {
+  "cold_first_visit_to_results_ready_wall": 236,
+  "engine_download_verify_build_reported_by_page": 66,
+  "warm_reload_wall": 118,
+  "page_clock_at_evidence_page": 256
+ },
+ "query_ms": {
+  "queries_timed": 48,
+  "worker": {
+   "ranking_median": 1.8,
+   "ranking_p95": 2.4,
+   "ranking_max": 5.6,
+   "round_trip_median": 11,
+   "round_trip_p95": 13,
+   "round_trip_max": 13
+  },
+  "main_thread_cpu_throttle_4x": {
+   "ranking_median": 8.1,
+   "ranking_p95": 10.4,
+   "ranking_max": 23.1,
+   "round_trip_median": 8,
+   "round_trip_p95": 10,
+   "round_trip_max": 24
+  },
+  "note": "the query set is the 14 gate queries plus the 34 DEV-split evaluation query texts, used only for timing (no judgments); held-out queries were not used"
+ },
+ "js_heap_used_bytes_main_thread_with_engine_in_process": 7267072,
+ "note": "one machine, one run per number; wall times include Playwright polling granularity (tens of ms). Heap is measured with the engine on the main thread, after a forced GC (an upper bound for the worker's share)."
+}

@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-23T22:56:22+00:00",
+  "label": "single",
+  "not_covered": "in-place restore of the serving system, point-in-time recovery, cross-machine restore",
+  "opensearch": {
+    "bm25_top10_identical_lists": "20/20",
+    "documents": {
+      "live": 1205,
+      "restored": 1205
+    },
+    "matches_frozen_supplement": true,
+    "restore_s": 0.46,
+    "restored_index_identity": {
+      "authority_sha256": "8576c97d361e9ca08786be0155e5259df93cab1a3e1c4a0da928546221e6e964",
+      "eligible_records": 1205,
+      "index_sha256": "5f3c4ca07944729bab4ed40c1a2359e3ab90a3084018b2e2e9683313e52dc1ec"
+    },
+    "snapshot_s": 0.45,
+    "snapshot_shards": {
+      "failed": 0,
+      "successful": 1,
+      "total": 1
+    },
+    "snapshot_state": "SUCCESS"
+  },
+  "postgresql": {
+    "authority_sha256_live": "8576c97d361e9ca08786be0155e5259df93cab1a3e1c4a0da928546221e6e964",
+    "authority_sha256_restored": "8576c97d361e9ca08786be0155e5259df93cab1a3e1c4a0da928546221e6e964",
+    "dump_bytes": 2863977,
+    "dump_s": 0.44,
+    "identical": true,
+    "profile_problems_restored": [],
+    "records_live": 1205,
+    "records_restored": 1205,
+    "restore_s": 0.35
+  }
+}
