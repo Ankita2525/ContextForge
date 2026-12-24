@@ -2,7 +2,7 @@
 
 Enterprise context and search infrastructure. The goal is to retrieve relevant, current, authorized evidence across multiple sources and expose it to people and AI applications.
 
-**ContextForge is a locally verified search and context infrastructure system**, with a separately packaged interactive public snapshot-search demo.
+**ContextForge is a locally verified search and context infrastructure system**, with a separately packaged [live public snapshot-search demo](https://ankita2525.github.io/contextforge-demo/). The deployed files and real browser searches were verified ([release report](docs/PUBLIC_RELEASE.md)).
 
 - [Public demo](https://ankita2525.github.io/contextforge-demo/) — browser-side BM25F ranking over 1,198 genuine documentation sections. Fixed snapshot, not a hosted hybrid backend.
 - [Technical case study](docs/CASE_STUDY.md) · [Architecture](docs/ARCHITECTURE_DECISIONS.md) · [Evaluation](eval/README.md) · [Final local validation](docs/PHASE_07_CLOSURE.md).

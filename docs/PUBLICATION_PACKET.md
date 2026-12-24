@@ -95,4 +95,4 @@ Primary-source verification (2026-12-23): the upstream `LICENSE` (and OpenSearch
 - Retain noindex. Use demo repository Issues for removal requests; project-owned code MIT, preserve third-party licences and attribution.
 - Accept the remaining uncertainty in section 7 for this release. No live hosted backend or other paid service is approved.
 - Source publication uses a clean snapshot (not the local Git history), omits internal prompts, credentials, local data, downloaded files, caches and model weights. Actual issue titles in the early report are withheld; URLs and measurements are retained.
-- Verify deployment outside the local environment before claiming public availability.
+- Deployment succeeded and all 11 public HTTPS files were verified against the approved manifest. Public browser search checks passed; see PUBLIC_RELEASE.md.
