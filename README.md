@@ -4,11 +4,11 @@
 
 <p align="center"><a href="https://ankita2525.github.io/contextforge-demo/"><b>Try the live demo &rarr;</b></a><br/><sub>No login. Runs in your browser over real FastAPI and OpenSearch documentation.</sub></p>
 
-<p align="center"><img src="docs/assets/contextforge-search.png" width="760" alt="ContextForge home page: a search box, and three example questions with the real top results, highlighted terms and links to the source on GitHub."/><br/><sub>The public demo. The example results come from a real search in the browser, not from a script.</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Ankita2525/ContextForge/2bc4086a42aebb942e80dc2715051812ee94674b/docs/assets/contextforge-search.png" width="760" alt="ContextForge home page: a search box, and three example questions with the real top results, highlighted terms and links to the source on GitHub."/><br/><sub>The public demo. The example results come from a real search in the browser, not from a script.</sub></p>
 
 ## Product demo (89 seconds)
 
-[![Watch the ContextForge product demo](docs/assets/contextforge-video-thumbnail.jpg)](https://github.com/Ankita2525/ContextForge/releases/tag/v1.0.0)
+[![Watch the ContextForge product demo](https://raw.githubusercontent.com/Ankita2525/ContextForge/2bc4086a42aebb942e80dc2715051812ee94674b/docs/assets/contextforge-video-thumbnail.jpg)](https://github.com/Ankita2525/ContextForge/releases/tag/v1.0.0)
 
 [Watch or download the video and captions](https://github.com/Ankita2525/ContextForge/releases/tag/v1.0.0). Narration is AI-generated; the video distinguishes the public snapshot from the full local system.
 
@@ -26,11 +26,11 @@ ContextForge is the **retrieval layer** underneath those applications. It is not
 - **Verifies before it answers.** Each candidate is re-checked for current version and access. If that check cannot run, it returns nothing rather than guess.
 - **Serves AI applications.** A Context API returns cited evidence within a token budget.
 
-<p align="center"><img src="docs/assets/contextforge-ranking-inspector.png" width="760" alt="Search results for 'background tasks' beside the ranking inspector, which shows the BM25F score, query analysis, per-term score breakdown and provenance for the top result."/><br/><sub>Results with the ranking inspector open, including the per-term score breakdown. FastAPI documentation excerpts, MIT licence, with source links.</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Ankita2525/ContextForge/2bc4086a42aebb942e80dc2715051812ee94674b/docs/assets/contextforge-ranking-inspector.png" width="760" alt="Search results for 'background tasks' beside the ranking inspector, which shows the BM25F score, query analysis, per-term score breakdown and provenance for the top result."/><br/><sub>Results with the ranking inspector open, including the per-term score breakdown. FastAPI documentation excerpts, MIT licence, with source links.</sub></p>
 
 ## Architecture
 
-<p align="center"><img src="docs/assets/contextforge-architecture.svg" width="860" alt="Architecture diagram. Full local stack, sync: sources feed PostgreSQL, then an outbox and worker, then OpenSearch. Full local stack, query: client, FastAPI, candidate retrieval from OpenSearch, an authority check against PostgreSQL that fails closed, then verified results. Public demo: snapshot files, a browser Web Worker running keyword ranking, ranked results."/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Ankita2525/ContextForge/2bc4086a42aebb942e80dc2715051812ee94674b/docs/assets/contextforge-architecture.svg" width="860" alt="Architecture diagram. Full local stack, sync: sources feed PostgreSQL, then an outbox and worker, then OpenSearch. Full local stack, query: client, FastAPI, candidate retrieval from OpenSearch, an authority check against PostgreSQL that fails closed, then verified results. Public demo: snapshot files, a browser Web Worker running keyword ranking, ranked results."/></p>
 
 1. **Sync.** Pinned sources are written to PostgreSQL. An outbox and a worker project each change into OpenSearch, with retries, deletes and reconciliation.
 2. **Query.** FastAPI gets candidates from OpenSearch, then PostgreSQL confirms each one is current and permitted. Only verified, source-linked results leave the system.
@@ -52,7 +52,7 @@ The corpus is small (1,198 sections from 160 genuine pages in the public snapsho
 
 <details>
 <summary>Evidence page of the demo</summary>
-<p align="center"><img src="docs/assets/contextforge-evidence.png" width="760" alt="The Evidence page: four plain-language findings, each with its figure and a link to the details."/><br/><sub>The demo states each finding together with its limits.</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Ankita2525/ContextForge/2bc4086a42aebb942e80dc2715051812ee94674b/docs/assets/contextforge-evidence.png" width="760" alt="The Evidence page: four plain-language findings, each with its figure and a link to the details."/><br/><sub>The demo states each finding together with its limits.</sub></p>
 </details>
 
 ## Technology
