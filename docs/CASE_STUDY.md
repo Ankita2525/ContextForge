@@ -59,7 +59,7 @@ Each phase was independently reviewed (by Codex), and the reviews found real def
 
 ## The public showcase (Phase 7)
 
-Because a recruiter-facing link should not depend on a laptop or a free-tier database that sleeps, the public candidate is a **static Snapshot-search site**: the same corpus, exported through a publication gate (explicit holds, licence-blob re-verification, deterministic export), with a compact inverted index and a BM25F engine that ranks every new query in the browser. It is labelled as a snapshot (version, commits, times), shows its ranking math, links every result to the exact upstream file, and refuses to show anything if any file fails its integrity check. On the dev split it scores nDCG@10 0.793 against 0.754 for the OpenSearch BM25 arm (interval includes zero; 78% of its top-10 documents were judged, so the figure is conservative, not superior). It cannot do semantic search, verification or live freshness, and says so. A free hosted *live* backend was investigated against the providers' own documentation and **not** recommended (`docs/DEPLOYMENT_OPTIONS.md`).
+Because a recruiter-facing link should not depend on a laptop or a free-tier database that sleeps, the public demo is a **static Snapshot-search site**: the same corpus, exported through a publication gate (explicit holds, licence-blob re-verification, deterministic export), with a compact inverted index and a BM25F engine that ranks every new query in the browser. It is labelled as a snapshot (version, commits, times), shows its ranking math, links every result to the exact upstream file, and refuses to show anything if any file fails its integrity check. On the dev split it scores nDCG@10 0.793 against 0.754 for the OpenSearch BM25 arm (interval includes zero; 78% of its top-10 documents were judged, so the figure is conservative, not superior). It cannot do semantic search, verification or live freshness, and says so. A free hosted *live* backend was investigated against the providers' own documentation and **not** recommended (`docs/DEPLOYMENT_OPTIONS.md`).
 
 ## What this project does not claim
 
@@ -70,5 +70,5 @@ Production readiness, high availability, independent-machine scaling, an uptime 
 ```bash
 scripts/dev-up.sh && uv run contextforge serve      # local verified stack (see README)
 .venv/bin/python scripts/phase7_bundle.py            # build and review the static snapshot site
-(cd web && npm run showcase:preview)                 # http://127.0.0.1:4173/contextforge/
+(cd web && npm run showcase:preview)                 # http://127.0.0.1:4173/contextforge-demo/
 ```

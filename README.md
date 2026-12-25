@@ -48,7 +48,7 @@ ContextForge is the **retrieval layer** underneath those applications. It is not
 
 The corpus is small (1,198 sections from 160 genuine pages in the public snapshot) and every experiment ran on **one machine**. These are controlled tests, not a production SLA, an availability figure or a scale claim. Relevance judgments are AI-assisted and from a single annotator. The development-split figures were also used for sensitivity checks; the held-out split was evaluated once. Details: [evaluation protocol](eval/README.md), [case study](docs/CASE_STUDY.md), [distributed experiments](docs/PHASE_06_REPORT.md).
 
-**Tests.** Phase 7 backend: 722 unit and 381 integration tests against real PostgreSQL and OpenSearch. Phase 8 frontend: 370 tests, and 99 of 99 real-Chrome checks of the public demo on the revised build (the earlier 95 plus four inspector-table fit checks, which now also fail on a header word broken across lines). Independent review repeated the 722 backend unit tests and the 370 frontend tests; the integration count and the real-Chrome run are recorded results from the implementing run, because the reviewer's sandbox could not launch Chrome. See the [Phase 7 report](docs/PHASE_07_REPORT.md).
+**Tests.** GitHub Actions runs on every push: 721 unit tests (one more needs a locally built bundle, 722 in total) and 381 integration tests against real PostgreSQL and OpenSearch with the pinned local model, all passing. The web app has 370 frontend tests, and the public demo passes 99 of 99 real-Chrome checks; those two run locally, not in CI. See the [Phase 7 report](docs/PHASE_07_REPORT.md) and the [Phase 8 release record](docs/PHASE_08_RELEASE.md).
 
 <details>
 <summary>Evidence page of the demo</summary>

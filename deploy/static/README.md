@@ -1,6 +1,8 @@
-# Static showcase: deployment runbook (prepared, NOT executed)
+# Static showcase: deployment runbook
 
-Nothing in this directory deploys anything. It describes what the owner would do **after** approving
+**Status:** executed for the initial release (2026-12-23) and the Phase 8 update (2026-12-25) from a separate demo repository; see `docs/PUBLIC_RELEASE.md`. Kept as the runbook for future refreshes.
+
+Nothing in this directory deploys anything by itself. It describes what the owner does **after** approving
 `docs/PUBLICATION_PACKET.md`. Provider facts and limits: `docs/DEPLOYMENT_OPTIONS.md` (re-read them on the day).
 
 ## Cost and limits

@@ -1,10 +1,20 @@
 [project]
 name = "contextforge"
 version = "0.1.0"
-description = "ContextForge: enterprise context and search infrastructure (Phase 1: public GitHub issues, lexical BM25)."
+description = "Verified search and AI context infrastructure: BM25, vector and hybrid retrieval over a PostgreSQL authority and an OpenSearch index, with a cited Context API."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-license = { text = "UNLICENSED" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ankita Khartmol" }]
+keywords = ["search", "retrieval", "hybrid-search", "bm25", "opensearch", "postgresql", "fastapi", "context-api"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Software Development",
+  "Topic :: Text Processing :: Indexing",
+]
 dependencies = [
   "fastapi>=0.115,<1",
   "uvicorn>=0.30,<1",
@@ -25,6 +35,11 @@ dev = [
   "mypy>=1.11",
   "hypothesis>=6.100,<7",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Ankita2525/ContextForge"
+Demo = "https://ankita2525.github.io/contextforge-demo/"
+Source = "https://github.com/Ankita2525/ContextForge"
 
 [project.scripts]
 contextforge = "contextforge.cli:main"

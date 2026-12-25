@@ -1,5 +1,7 @@
 # Implementation phases
 
+> **Status (2026-12-25): complete.** All eight phases are implemented and reviewed, the source is public under the MIT licence and the browser-only demo is published. This file is the original development plan, kept as a historical record. The process notes in it (who implemented and who verified, model preferences, per-phase prompts and review files) describe how the work was done, not how to contribute. The `PHASE_0N_PROMPT.md` and `*_FIX_PROMPT.md` files it mentions were internal hand-off documents and are not part of the public repository. Current state: [README](../README.md), [PUBLIC_RELEASE.md](PUBLIC_RELEASE.md) and [PHASE_08_RELEASE.md](PHASE_08_RELEASE.md).
+
 Claude Code implements one phase at a time, with Codex verifying the actual changes and test outcomes. Prefer model alias Sonnet with high effort for implementation if the subscription offers it; reserve a stronger available Claude model for difficult design/debugging reviews when appropriate. Do not silently switch to usage-billed API authentication.
 
 | Phase | Deliverable | Exit evidence |
@@ -61,4 +63,4 @@ The local Phase 5 gate is accepted in `PHASE_05_CLOSURE.md` (206 frontend tests 
 
 See `PHASE_06_CLOSURE.md` and `PHASE_07_PROMPT.md`. Prepare a genuine interactive browser search snapshot candidate with reproducible static export, approved-source provenance, modern UI, actual browser verification, and a clear snapshot/live distinction; assess a no-cost hosted verified API separately. Preserve local functionality, source rights boundaries and original evidence. Prepare the publication packet and portfolio case study. External launch requires owner approval and actual outside-network URL verification; no public availability is claimed from preparation alone.
 
-**Phase 7 status:** implemented locally, awaiting Codex review (`docs/PHASE_07_REPORT.md`). Not done and requiring separate authorization: publishing, pushing, creating any hosting account or resource, and any claim of a working public URL.
+**Phase 7 status:** implemented, independently reviewed and published on 2026-12-23 (see `PUBLIC_RELEASE.md`). **Phase 8** (product presentation, screenshots and the product video) was published on 2026-12-25 and is recorded in `PHASE_08_RELEASE.md`.

@@ -20,7 +20,7 @@ scripts/web-up.sh --sandbox        # Docker services + API :8000 + web :3000 (om
 scripts/web-down.sh                # stop the API and web processes it started (add --stack to stop Docker too; volumes are kept)
 ```
 
-Manually (Node 22; `/opt/homebrew/opt/node@22/bin` on this machine, see `.nvmrc`):
+Manually (Node 22, see `.nvmrc`; with Homebrew on macOS it is at `/opt/homebrew/opt/node@22/bin`):
 
 ```bash
 cd web && npm ci
