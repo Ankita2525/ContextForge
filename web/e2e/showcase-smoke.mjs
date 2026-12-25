@@ -19,9 +19,11 @@ import { search, toSearchIndex } from "../showcase/src/engine/bm25.ts";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
 const dist = resolve(here, "../showcase/dist");
-const SHOTS = resolve(root, "data/local/screens/phase7");
-const OUT = resolve(root, "ops/measurements/phase7/showcase-browser.json");
-const VARIANTS = resolve(root, "data/local/phase7/variants");
+const runPhase = process.env.CONTEXTFORGE_SHOWCASE_RUN ?? "phase7";
+if (!["phase7", "phase8", "phase8-review", "phase8-video"].includes(runPhase)) throw new Error("CONTEXTFORGE_SHOWCASE_RUN must be phase7, phase8, phase8-review or phase8-video");
+const SHOTS = resolve(root, "data/local/screens", runPhase);
+const OUT = runPhase === "phase7" ? resolve(root, "ops/measurements/phase7/showcase-browser.json") : resolve(root, "data/local", runPhase, "showcase-browser.json");
+const VARIANTS = resolve(root, "data/local", runPhase, "variants");
 mkdirSync(SHOTS, { recursive: true });
 rmSync(VARIANTS, { recursive: true, force: true });
 mkdirSync(VARIANTS, { recursive: true });
@@ -32,6 +34,30 @@ const check = (name, ok, detail = "") => {
   checks.push({ name, ok: Boolean(ok), detail: String(detail).slice(0, 240) });
   process.stderr.write(`${ok ? "PASS" : "FAIL"}  ${name}${ok || !detail ? "" : `  -> ${String(detail).slice(0, 200)}`}\n`);
 };
+async function breakdownFits(page) {
+  return page.getByTestId("breakdown").evaluate((table) => {
+    if (table.scrollWidth > table.clientWidth + 1) return false;
+    const noMidWord = !Array.from(table.querySelectorAll("th")).some((cell) => {
+      // No header word may render across two lines (a legitimate wrap is at a space or after a slash).
+      const node = cell.firstChild;
+      if (!node || node.nodeType !== 3) return false;
+      const re = /[^\s/]+/g; let m;
+      while ((m = re.exec(node.textContent))) {
+        const range = document.createRange(); range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+        const tops = Array.from(range.getClientRects()).map((r) => r.top);
+        if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 4) return true;
+      }
+      return false;
+    });
+    if (!noMidWord) return false;
+    return Array.from(table.querySelectorAll("th")).every((cell) => {
+      const box = cell.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return Array.from(range.getClientRects()).every((rect) => rect.left >= box.left - 1 && rect.right <= box.right + 1);
+    });
+  });
+}
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
 const round = (n, d = 1) => (n === null ? null : Number(n.toFixed(d)));
 
@@ -87,7 +113,7 @@ try {
   await a.page.waitForSelector("[data-testid=snapshot-facts]", { timeout: 30000 });
   const coldReadyMs = Date.now() - t0;
   const facts = await a.page.getByTestId("snapshot-facts").innerText();
-  check("A1 page title and h1 present", (await a.page.title()).includes("Snapshot search") && (await a.page.locator("h1").innerText()).includes("Search real engineering documentation"));
+  check("A1 page title and h1 present", (await a.page.title()).includes("Snapshot search") && (await a.page.locator("h1").innerText()).includes("Find the right") && (await a.page.locator("h1").innerText()).includes("engineering knowledge"));
   check("A2 mode is labelled with version, sources, commits, snapshot and build times, corpus scope", facts.includes(`${manifest.counts.sections.toLocaleString("en-US")} documentation sections from ${manifest.counts.documents} pages`) && facts.includes("7cc661e") && facts.includes("08a5949") && /index built 2026-/.test(facts) && (await a.page.locator(".snapshot-banner").innerText()).includes(manifest.version), facts);
   const resources = await a.page.evaluate(() => performance.getEntriesByType("resource").map((r) => ({ name: r.name.split("/").pop(), transfer: r.transferSize, encoded: r.encodedBodySize, decoded: r.decodedBodySize, ms: Math.round(r.duration) })));
   const dataRes = resources.filter((r) => /^(manifest|docs|index|evidence|NOTICES)/.test(r.name));
@@ -97,7 +123,67 @@ try {
   check("A5 ranking runs in a Web Worker", worker && (await a.page.locator(".snapshot-banner details").textContent()).includes("Web Worker"));
   const portsClosed = await Promise.all([8000, 3000, 8100].map((port) => new Promise((ok) => { const s = net.connect(port, "127.0.0.1"); s.once("connect", () => { s.destroy(); ok(false); }); s.once("error", () => ok(true)); })));
   check("A6 no API or web backend is listening (8000/3000/8100) while the page searches", portsClosed.every(Boolean), portsClosed.join());
-  await a.page.screenshot({ path: `${SHOTS}/landing-1280-light.png` });
+  const homeAudit = await auditPage(a.page);
+  await a.page.waitForSelector("[data-testid=example-result]");
+  check("A7 product home has clear value, public scope, real example results and accessible controls", homeAudit.length === 0 && (await a.page.locator(".search-scope").innerText()).includes("not live upstream data") && (await a.page.getByRole("group", { name: "Example questions" }).count()) === 1 && (await a.page.getByTestId("example-result").count()) === 3, homeAudit.join("; "));
+  const exampleSids = await a.page.$$eval("[data-testid=example-result]", (els) => els.map((e) => e.getAttribute("data-sid")));
+  check("A7b the home example results are the engine's real top 3 for that query (equal to an independent Node run)", JSON.stringify(exampleSids) === JSON.stringify(nodeTop("CORS preflight request", 3).map((x) => x.sid)), exampleSids.join());
+  await a.page.getByRole("button", { name: "efficient k-NN filtering" }).click();
+  await a.page.waitForFunction(() => document.querySelector("[data-testid=example-result] h3")?.textContent !== "");
+  await a.page.waitForTimeout(300);
+  const exampleSids2 = await a.page.$$eval("[data-testid=example-result]", (els) => els.map((e) => e.getAttribute("data-sid")));
+  check("A7c choosing another example re-runs the engine (results equal an independent run, and differ from the first)", JSON.stringify(exampleSids2) === JSON.stringify(nodeTop("efficient k-NN filtering", 3).map((x) => x.sid)) && JSON.stringify(exampleSids2) !== JSON.stringify(exampleSids), exampleSids2.join());
+  await a.page.getByRole("button", { name: "CORS preflight request" }).click();
+  await a.page.screenshot({ path: `${SHOTS}/landing-1280-light.png`, fullPage: true });
+  for (const [theme, size] of [["dark", {width: 1280, height: 900}], ["light", {width: 390, height: 844}], ["dark", {width: 320, height: 640}]]) {
+    const home = await newPage(MAIN, {scheme: theme, size});
+    await home.page.goto(MAIN);
+    await home.page.waitForSelector("[data-testid=snapshot-facts]");
+    const probs = await auditPage(home.page);
+    check(`A8 home ${size.width}px ${theme}: readable, accessible and no overflow`, probs.length === 0 && await noOverflow(home.page), probs.join("; "));
+    await home.page.screenshot({path: `${SHOTS}/landing-${size.width}-${theme}.png`, fullPage: true});
+    if (size.width === 390) {
+      await home.page.waitForSelector("[data-testid=example-result]");
+      await home.page.getByRole("button", {name: /See all \d+ results/}).click();
+      await home.page.waitForSelector("[data-testid=result]");
+      check("A9 an example opens the full real search on mobile", (await box(home.page).inputValue()) === "CORS preflight request" && (await sids(home.page)).length > 0);
+    }
+    await home.ctx.close();
+  }
+
+  // Evidence pages use the same verified artifact; every number comes from the recorded evidence file.
+  const ev2 = await newPage(MAIN, { size: { width: 1280, height: 900 }, scheme: "light" });
+  await ev2.page.goto(MAIN);
+  await ev2.page.waitForSelector("[data-testid=snapshot-facts]");
+  await ev2.page.keyboard.press("Tab");
+  check("A9b the first Tab stop is the skip link", (await ev2.page.evaluate(() => document.activeElement?.textContent?.trim())) === "Skip to content");
+  const primary = ev2.page.getByRole("navigation", { name: "Primary" });
+  check("A9c the primary navigation has three destinations and marks the current page", (await primary.getByRole("link").count()) === 3 && (await primary.getByRole("link", { name: "Search", exact: true }).getAttribute("aria-current")) === "page");
+  await primary.getByRole("link", { name: "Evidence", exact: true }).click();
+  await ev2.page.getByRole("heading", { level: 1, name: "Evidence" }).waitFor();
+  check("A10 evidence summary: four findings, with the real corpus count", (await ev2.page.locator(".findings > li").count()) === 4 && (await ev2.page.locator(".findings").innerText()).includes(manifest.counts.sections.toLocaleString("en-US")) && (await noOverflow(ev2.page)));
+  check("A10b the browser tab names the page", (await ev2.page.title()) === "Evidence · ContextForge");
+  const sub = ev2.page.getByRole("navigation", { name: "Evidence sections" });
+  await sub.getByRole("link", { name: "Ranking", exact: true }).click();
+  await ev2.page.getByRole("heading", { level: 1, name: "Ranking quality" }).waitFor();
+  check("A11 ranking leads with charts; the full table is folded away", !(await ev2.page.getByTestId("frozen-eval").isVisible()) && (await ev2.page.getByRole("meter").count()) >= 5);
+  await ev2.page.getByText("Full numbers by split").click();
+  check("A12 opening the fold reveals the frozen-evaluation table", await ev2.page.getByTestId("frozen-eval").isVisible());
+  await sub.getByRole("link", { name: "Reliability", exact: true }).click();
+  await ev2.page.getByRole("heading", { level: 1, name: "Reliability experiments" }).waitFor();
+  await ev2.page.getByText("Full load and fault tables").click();
+  check("A13 reliability shows the caveat and, once opened, the fault tables", (await ev2.page.getByTestId("dist-load").isVisible()) && (await ev2.page.getByText(/not a high-availability claim/).isVisible()) && (await ev2.page.getByTestId("frozen-eval").count()) === 0);
+  await sub.getByRole("link", { name: "Sources", exact: true }).click();
+  await ev2.page.getByTestId("snapshot-table").waitFor();
+  check("A14 sources exposes the actual snapshot version", (await ev2.page.getByTestId("snapshot-table").innerText()).includes(manifest.version));
+  for (const route of ["workspace", "ranking", "reliability", "sources", "architecture", "evidence", "notices"]) {
+    await ev2.page.goto(`${MAIN}#/${route}`);
+    await ev2.page.waitForTimeout(300);
+    const pr = await auditPage(ev2.page);
+    check(`A15 ${route} page: audit clean and no overflow at 1280 px`, pr.length === 0 && (await noOverflow(ev2.page)), pr.join("; "));
+    await ev2.page.screenshot({ path: `${SHOTS}/page-${route}-1280.png`, fullPage: true });
+  }
+  await ev2.ctx.close();
 
   // ============ B. arbitrary queries, checked against an independent engine run ===============
   const QUERIES = [
@@ -191,6 +277,7 @@ try {
   const insScore = await a.page.getByTestId("inspector-score").innerText();
   const parts = await a.page.$$eval("[data-testid=breakdown] tbody tr td:last-child", (els) => els.map((e) => Number(e.textContent)));
   check("G1 inspector score equals the card score and the per-term contributions sum to it", insScore === cardScore && Math.abs(parts.reduce((x, y) => x + y, 0) - Number(insScore)) < 0.005 * parts.length, `${insScore} vs ${cardScore}, parts ${parts.join("+")}`);
+  check("G3 score breakdown headers and all columns fit", await breakdownFits(a.page));
   check("G2 inspector shows provenance (blob, pinned commit, licence)", /Pinned commit/.test(await a.page.getByTestId("inspector").innerText()));
   await a.page.screenshot({ path: `${SHOTS}/results-inspector-1280-light.png` });
 
@@ -254,11 +341,33 @@ try {
     await r.page.getByTestId("result").first().getByRole("button", { name: /Inspect ranking/ }).click();
     await r.page.getByTestId("inspector-score").waitFor();
     check(`L ${name}: no horizontal overflow with the inspector open`, await noOverflow(r.page));
+    check(`L ${name}: score breakdown headers and all columns fit`, await breakdownFits(r.page));
     const pr = await auditPage(r.page);
     check(`L ${name}: audit clean (dark)`, pr.length === 0, pr.join("; "));
     await r.page.screenshot({ path: `${SHOTS}/results-${name}-dark.png` });
     check(`L ${name}: no console errors`, r.errors.length === 0, r.errors.join("|"));
     await r.ctx.close();
+  }
+
+  for (const size of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+    const mm = await newPage(MAIN, { size, scheme: "light" });
+    await mm.page.goto(`${MAIN}#/?q=${encodeURIComponent("background tasks")}`);
+    await mm.page.waitForSelector("[data-testid=result]");
+    const btn = mm.page.getByTestId("result").first().getByRole("button", { name: /Inspect ranking/ });
+    await btn.click();
+    await mm.page.getByTestId("inspector-score").waitFor();
+    await mm.page.waitForTimeout(450); // let the 200 ms slide-in finish before measuring the sheet
+    const geo = await mm.page.evaluate(() => { const d = document.querySelector("[role=dialog]"); const r = d?.getBoundingClientRect(); return { dialog: !!d, modal: d?.getAttribute("aria-modal"), top: r?.top, bottom: r?.bottom, vh: innerHeight, focus: `${document.activeElement?.tagName}:${document.activeElement?.textContent}` }; });
+    check(`L2 ${size.width}px: Inspect ranking opens a modal sheet inside the viewport, with focus in it`, geo.dialog && geo.modal === "true" && geo.top >= 0 && geo.bottom <= geo.vh + 1 && /Ranking inspector/.test(geo.focus), JSON.stringify(geo));
+    await mm.page.screenshot({ path: `${SHOTS}/mobile-inspector-${size.width}.png` });
+    await mm.page.keyboard.press("Escape");
+    await mm.page.waitForFunction(() => !document.querySelector("[role=dialog]"));
+    await mm.page.waitForTimeout(100);
+    check(`L2 ${size.width}px: Escape closes the sheet and returns focus to the result's button`, await btn.evaluate((e) => e === document.activeElement));
+    const hdr = await mm.page.evaluate(() => { const n = document.querySelector("header nav").getBoundingClientRect(); const g = document.querySelector(".repo-link").getBoundingClientRect(); return { navRight: Math.round(n.right), vw: innerWidth, gh: [Math.round(g.width), Math.round(g.height)] }; });
+    check(`L2 ${size.width}px: navigation fits and the GitHub link stays reachable`, hdr.navRight <= hdr.vw && hdr.gh[0] >= 24 && hdr.gh[1] >= 24, JSON.stringify(hdr));
+    await mm.page.screenshot({ path: `${SHOTS}/mobile-results-${size.width}.png` });
+    await mm.ctx.close();
   }
 
   // ============ M. other pages ================================================================

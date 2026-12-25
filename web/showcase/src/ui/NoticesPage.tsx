@@ -8,9 +8,9 @@ export function NoticesPage() {
   useEffect(() => { engine.notices().then(setText).catch(() => setText("")); }, [engine]);
   return (
     <>
-      <section className="hero page-intro"><h1>Notices and attribution</h1>
-        <p className="lede">All documentation excerpts belong to their upstream projects and are reproduced under their open-source licences, as modified excerpts. Each result links to the exact upstream file at the pinned commit.</p>
-        <p className="small">To ask for an excerpt to be removed, contact the site owner through the repository that publishes this site; removals take effect in the next snapshot version.</p></section>
+      <header className="page-intro" aria-labelledby="notices-title"><h1 id="notices-title">Notices and attribution</h1>
+        <p className="page-lede">All documentation excerpts belong to their upstream projects and are reproduced under their open-source licences, as modified excerpts. Each result links to the exact upstream file at the pinned commit.</p>
+        <p className="small">To ask for an excerpt to be removed, contact the site owner through the repository that publishes this site; removals take effect in the next snapshot version.</p></header>
       {info.manifest.sources.map((s) => (
         <section key={s.repo} className="source-card" aria-label={repoLabel(s.repo)}>
           <h2>{s.site_name} <span className="badge ok">{s.license_spdx}</span></h2>

@@ -22,3 +22,11 @@ Owner approval: 2026-12-23, local date, in the project conversation (publication
 ## Maintenance
 
 The original local development history remains private. Future updates require reviewed changes and a fresh scan; do not publish local history. Preserve third-party licences and retain the seven held sections. Both public links can be shared without the user's computer running. The public static demo searches a fixed snapshot; the live synchronized, hybrid/verified system remains local. No mandatory hosting or AI API expenditure was introduced, and no payment details were requested. Future refresh requires a renewed bundle approval.
+
+## Phase 8 public update — 2026-12-25
+
+The owner approved the final video and authorized publishing the redesigned website and matching repository materials. The existing public demo URL is unchanged. The approved Phase 8 candidate has 11 files and 2,439,924 bytes; manifest SHA-256 `6dd83e82f5536711e89d147fe080c0e49394e809c2310cacbbea6e0396357d14`. All five snapshot data files and the ranking worker remain byte-identical to the initial release; the seven held sections remain withheld. The exact source-repository URL is allowed in the site header/footer. No live backend or paid service was added.
+
+- Demo revision: `2ec21ee0e6cc026699181199044a708bded1859f`.
+- [GitHub Pages deployment](https://github.com/Ankita2525/contextforge-demo/actions/runs/51843879977) succeeded. All 11 public HTTPS files returned HTTP 200 and matched the approved manifest independently.
+- [Phase 8 release details](PHASE_08_RELEASE.md). The README now includes genuine screenshots and an architecture diagram; the product video and captions are distributed via [the release](https://github.com/Ankita2525/ContextForge/releases/tag/v1.0.0) rather than in the source history.

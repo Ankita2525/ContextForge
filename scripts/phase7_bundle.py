@@ -52,7 +52,9 @@ SOFT = [r"sandbox", r"localhost", r"127\.0\.0\.1", r"password", r"tenant", r"bea
 APP_URL = re.compile(
     r"^(?:https://github\.com/(?:fastapi/fastapi|opensearch-project/documentation-website)(?:/blob/[0-9a-f]{40}/[A-Za-z0-9_./-]+)?"
     r"|http://www\.w3\.org/(?:1999/xlink|2000/svg|XML/1998/namespace|1998/Math/MathML)"  # XML namespace identifiers in React
-    r"|https://react\.dev/errors/)"
+    r"|https://react\.dev/errors/"
+    # Phase 8: the header and footer link to the project's own public source repository (exact URL, nothing under it).
+    r"|https://github\.com/Ankita2525/ContextForge(?![A-Za-z0-9_./-]))"
 )
 
 

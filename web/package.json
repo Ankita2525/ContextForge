@@ -17,7 +17,7 @@
     "smoke": "node e2e/live-smoke.mjs",
     "smoke:public": "node e2e/public-profile-smoke.mjs",
     "showcase:build": "vite build --config showcase/vite.config.ts",
-    "showcase:preview": "node showcase/scripts/serve.mjs --dir showcase/dist --base /contextforge/ --port 4173",
+    "showcase:preview": "node showcase/scripts/serve.mjs --dir showcase/dist --base /contextforge-demo/ --port 4173",
     "smoke:showcase": "node e2e/showcase-smoke.mjs"
   },
   "dependencies": {

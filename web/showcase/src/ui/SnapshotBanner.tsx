@@ -1,14 +1,12 @@
 import type { Info } from "../engine/core.ts";
-import { formatUtc, repoLabel } from "../lib";
-import { InfoIcon } from "../../../src/components/Icons";
+import { formatUtc, hashFor, repoLabel } from "../lib";
 
 export function SnapshotBanner({ info, engineMode }: { info: Info | null; engineMode: "worker" | "main-thread" | null }) {
   const m = info?.manifest;
   return (
-    <section className="banner info snapshot-banner" aria-label="About this search mode">
-      <InfoIcon />
+    <section className="provenance snapshot-banner" aria-label="About this search mode">
       <div>
-        <strong className="banner-title">Snapshot search{m ? ` · ${m.version}` : ""}</strong>
+        <strong className="provenance-title">Snapshot search{m ? ` · ${m.version}` : ""}</strong>
         {m ? (
           <p data-testid="snapshot-facts">
             {m.counts.sections.toLocaleString("en-US")} documentation sections from {m.counts.documents} pages ·{" "}
@@ -26,7 +24,7 @@ export function SnapshotBanner({ info, engineMode }: { info: Info | null; engine
             <li>Every query is ranked <b>live in your browser</b> (BM25F over a prebuilt index){engineMode === "main-thread" ? "; this browser cannot use a Web Worker, so ranking runs on the main thread" : engineMode === "worker" ? ", off the UI thread in a Web Worker" : ""}. Nothing you type is sent anywhere.</li>
             <li>The documentation is a <b>fixed point-in-time copy</b>. It does not update when the upstream projects change.</li>
             <li>There is <b>no database, no permission check and no live service</b> behind this page, and semantic/hybrid search is not available in this mode.</li>
-            <li>The full system (verified retrieval, Context API, semantic and hybrid ranking) runs locally; see the <a href="#/evidence">Evidence</a> page.</li>
+            <li>The full system (verified retrieval, Context API, semantic and hybrid ranking) runs locally; see <a href={hashFor("architecture")}>Architecture</a> and <a href={hashFor("workspace")}>Evidence</a>.</li>
           </ul>
         </details>
       </div>

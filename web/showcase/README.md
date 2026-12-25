@@ -19,7 +19,7 @@ A separate Vite + React entry point in the existing web tree. It is **not** the 
 | `scripts/build-data.mjs` | export → versioned data; re-reads and reviews what it wrote |
 | `scripts/serve.mjs` | plain static file server used to test the production build |
 | `scripts/rank-queries.mjs` | rank evaluation queries with the same engine (dev split only) |
-| `tests/` | 146 tests (engine, artifact/loader failure paths, components) over a SYNTHETIC fixture |
+| `tests/` | Engine, artifact/loader failure paths and component tests over a SYNTHETIC fixture |
 | `public/data/` | **generated, git-ignored** documentation data; never edit by hand |
 
 ## Commands (Node 22)
@@ -31,8 +31,8 @@ A separate Vite + React entry point in the existing web tree. It is **not** the 
 # 2. day-to-day
 cd web
 npm run showcase:build        # vite production build (needs showcase/public/data from step 1)
-npm run showcase:preview      # serves showcase/dist at http://127.0.0.1:4173/contextforge/
-npm run smoke:showcase        # real-Chrome gate against the production build (67 checks)
+npm run showcase:preview      # serves showcase/dist at http://127.0.0.1:4173/contextforge-demo/
+CONTEXTFORGE_SHOWCASE_RUN=phase8-review npm run smoke:showcase # real-Chrome gate; preserves Phase 7/8 measurements
 npm run check                 # lint + typecheck (both projects) + all tests + both builds
 ```
 
